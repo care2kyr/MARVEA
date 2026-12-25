@@ -1,0 +1,4482 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --navy: #101b2b;
+  --navy-light: #1c2b40;
+  --gold: #c9a96e;
+  --cream: #f7f3ec;
+  --white: #fffdf9;
+  --muted: #99968e;
+  --border: #e8e1d6;
+  --danger: #ad6262;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 100px;
+  position: relative;
+  background: var(--cream);
+}
+
+
+
+/* HEADER */
+
+.header {
+  padding: 12px 24px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 65px;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.profile-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 21px;
+}
+
+
+/* PAGE */
+
+main {
+  padding: 0 24px;
+}
+
+.page {
+  display: none;
+  animation: fade .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.page h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #85837d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* HOME HERO */
+
+.hero {
+  background: var(--navy);
+  color: var(--white);
+  padding: 29px 24px;
+  margin: 25px 0 30px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.hero:after {
+  content: "✧";
+  position: absolute;
+  right: 10px;
+  bottom: -30px;
+  font-size: 120px;
+  color: rgba(201,169,110,.13);
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 240px;
+  margin: 12px 0;
+}
+
+.hero p:not(.eyebrow) {
+  font-size: 11px;
+  color: #c4c8ce;
+  line-height: 1.7;
+  max-width: 230px;
+}
+
+.hero button {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 12px 16px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+/* SECTION TITLES */
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 22px;
+  margin: 27px 0 15px;
+}
+
+/* QUICK ACTIONS */
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.quick-grid button {
+  background: var(--white);
+  border: 1px solid var(--border);
+  min-height: 100px;
+  color: var(--navy);
+  font-size: 9px;
+  letter-spacing: .7px;
+}
+
+.quick-grid span {
+  display: block;
+  color: var(--gold);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+/* ADD BUTTON */
+
+.add-btn {
+  width: 100%;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  padding: 14px;
+  margin: 22px 0;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.memory-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 145px;
+  display: block;
+  object-fit: cover;
+  background: #e6dfd4;
+}
+
+.memory-info {
+  padding: 12px;
+}
+
+.memory-info h3,
+.journal-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.memory-info p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 13px;
+  padding: 0 12px 12px;
+}
+
+.card-actions button {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.card-actions .delete {
+  color: var(--danger);
+}
+
+/* JOURNAL AND KEEPSAKES */
+
+.journal-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 18px;
+  margin-bottom: 13px;
+}
+
+.journal-card h3 {
+  margin-bottom: 9px;
+}
+
+.journal-card p {
+  color: #77756e;
+  font-size: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.journal-date {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+/* DATES */
+
+.date-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.date-number {
+  min-width: 50px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  padding-right: 14px;
+  color: var(--gold);
+}
+
+.date-number strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.date-number span {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.date-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.date-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* EMPTY STATE */
+
+.empty {
+  text-align: center;
+  padding: 40px 15px;
+  border: 1px dashed var(--border);
+  margin: 20px 0;
+}
+
+.empty .symbol {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 13px;
+}
+
+.empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.empty p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* PROFILE */
+
+.profile-box {
+  text-align: center;
+  background: var(--navy);
+  color: var(--white);
+  padding: 35px 15px;
+  margin: 25px 0;
+}
+
+.profile-symbol {
+  font-size: 38px;
+  color: var(--gold);
+  margin-bottom: 13px;
+}
+
+.profile-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.profile-box p {
+  color: #bfc3c8;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.setting-btn {
+  width: 100%;
+  padding: 17px;
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.setting-btn.danger {
+  color: var(--danger);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,253,249,.96);
+  border-top: 1px solid var(--border);
+  padding: 11px 5px calc(11px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(15px);
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: #a19e96;
+  font-size: 8px;
+  letter-spacing: .4px;
+  min-width: 48px;
+}
+
+.nav-btn span:first-child {
+  font-size: 20px;
+}
+
+.nav-btn.active {
+  color: var(--gold);
+}
+
+/* FLOATING ADD */
+
+.fab {
+  position: fixed;
+  z-index: 25;
+  bottom: 88px;
+  right: max(22px, calc((100vw - 480px)/2 + 22px));
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 27px;
+  box-shadow: 0 5px 18px #101b2b30;
+}
+
+.fab-menu {
+  display: none;
+  position: fixed;
+  z-index: 25;
+  bottom: 150px;
+  right: max(22px, calc((100vw - 480px)/2 + 22px));
+  width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 25px #101b2b20;
+}
+
+.fab-menu.open {
+  display: block;
+}
+
+.fab-menu button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 11px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: #08111dcc;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--cream);
+  padding: 24px;
+  border-radius: 12px 12px 0 0;
+  animation: slideUp .25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(35px); }
+  to { transform: translateY(0); }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.modal-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.close-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  color: #89867f;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.primary-btn {
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  margin-top: 10px;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+/* IMAGE VIEWER */
+
+#imageViewer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #08111df5;
+}
+
+#imageViewer.open {
+  display: flex;
+}
+
+#imageViewer img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #888;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+}
+
+/* TOAST */
+
+.toast {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  text-align: center;
+  max-width: 90%;
+}
+
+.toast.show {
+  display: block;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 350px) {
+  main {
+    padding: 0 17px;
+  }
+
+  .header {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .nav-btn {
+    min-width: 42px;
+    font-size: 7px;
+  }
+
+  .quick-grid {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 600px) {
+  body {
+    background: #e9e4dc;
+  }
+
+  .app {
+    box-shadow: 0 0 40px #101b2b10;
+  }
+}
+
+
+/* MARVÉA LUXURY SECURITY SCREEN */
+
+.pin-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--navy);
+  overflow-y: auto;
+}
+
+.security-card {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  color: var(--white);
+  padding: 25px 15px;
+}
+
+.security-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+}
+
+.security-brand span {
+  color: var(--gold);
+}
+
+.security-eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  margin-bottom: 45px;
+}
+
+.security-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+#securityMessage {
+  color: #c4c8ce;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.pin-dots span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+
+.pin-dots span.filled {
+  background: var(--gold);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.pin-keypad button {
+  height: 62px;
+  border: 1px solid rgba(201,169,110,.2);
+  border-radius: 12px;
+  background: var(--navy-light);
+  color: var(--white);
+  font-size: 21px;
+}
+
+.pin-keypad button:active {
+  background: #30415a;
+}
+
+.pin-keypad .empty-key {
+  visibility: hidden;
+}
+
+#passphrasePanel {
+  width: 100%;
+  max-width: 300px;
+  margin: 25px auto 0;
+}
+
+#passphrasePanel[hidden] {
+  display: none;
+}
+
+#passphraseInput {
+  width: 100%;
+  padding: 16px;
+  background: var(--navy-light);
+  border: 1px solid rgba(201,169,110,.35);
+  color: white;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+#passphraseInput::placeholder {
+  color: #aeb5bf;
+}
+
+.security-submit {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.security-error {
+  min-height: 20px;
+  margin-top: 20px;
+  color: #e4a3a3;
+  font-size: 11px;
+}
+
+.security-error:empty {
+  display: none;
+}
+
+@media (max-height: 650px) {
+  .security-eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .pin-keypad {
+    gap: 7px;
+  }
+
+  .pin-keypad button {
+    height: 50px;
+  }
+}
+
+/* MARVÉA DELETE CONFIRMATION */
+
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(5, 12, 22, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.delete-confirm-overlay.open {
+  display: flex;
+}
+
+.delete-confirm-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 32px 24px 24px;
+  background: var(--cream);
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: deleteModalIn 0.22s ease;
+}
+
+@keyframes deleteModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.delete-confirm-icon {
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.delete-confirm-label {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.delete-confirm-card h2 {
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.delete-confirm-message {
+  color: #77736c;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.delete-confirm-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.delete-cancel-btn {
+  background: transparent;
+  border: 1px solid #d8cdbb;
+  color: var(--navy);
+}
+
+.delete-confirm-btn {
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+
+/* =================================
+   MARVÉA — FORGOT PIN BUTTON
+================================= */
+
+.forgot-pin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-width: 145px;
+
+  margin: 22px auto 0;
+  padding: 11px 22px;
+
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  border-radius: 30px;
+
+  color: var(--gold);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.forgot-pin-btn:hover {
+  background: rgba(201, 169, 110, 0.16);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.forgot-pin-btn:active {
+  transform: scale(0.96);
+  background: rgba(201, 169, 110, 0.2);
+}
+
+/* =================================
+   MARVÉA — EMPTY STATE DESIGN
+================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 40px 15px;
+  border: 1px dashed var(--border);
+  margin: 20px 0;
+}
+
+.empty-icon {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 13px;
+}
+
+.empty-state h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--navy);
+}
+
+.empty-state p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+
+/* =================================
+   MARVÉA — DAILY BOUQUET
+================================= */
+
+.bouquet-card {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 28px 22px;
+  margin: 28px 0;
+  text-align: center;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+}
+
+.bouquet-card .eyebrow {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+.bouquet-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.bouquet-preview {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 30px;
+  line-height: 1.6;
+  padding: 18px 0;
+}
+
+#bouquetProgress {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+#claimFlowerBtn {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 13px 20px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+#claimFlowerBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+
+.bouquet-preview {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.bouquet-preview svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  overflow: visible;
+}
+
+.archive-card {
+  margin: 20px 0;
+}
+
+.archive-card .bouquet-preview {
+  min-height: 220px;
+}
+
+.archive-card #archiveProgress {
+  color: var(--gold);
+  font-size: 11px;
+  text-align: center;
+}
+
+
+/* HEADER SPACING FIX */
+
+.header {
+  padding: 8px 24px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.header .logo {
+  line-height: 1.1;
+}
+
+.header .tagline {
+  margin-top: 3px;
+}
+
+.profile-btn {
+  flex-shrink: 0;
+}
+
+
+/* ALL TABS SPACING */
+
+main .page {
+  padding-top: 22px;
+}
+
+/* MY BOUQUETS EMPTY STATE */
+
+#bouquetArchive .empty-message {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+
+
+/* BEA — RECTANGULAR PORTRAIT */
+
+.profile-art {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 30px auto;
+  padding-top: 0;
+  padding-bottom: 35px;
+}
+
+.profile-photo-frame {
+  position: relative;
+  height: 170px;
+  margin-top: 100px;
+  overflow: visible;
+  background: #e9e5dc;
+  border: 1px solid var(--border);
+}
+
+.profile-character {
+  position: absolute;
+  width: 100%;
+  height: 270px;
+  object-fit: contain;
+  object-position: center bottom;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.photo-bottom-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  z-index: 3;
+
+}
+
+.profile-photo-frame {
+  position: relative;
+  height: 140px;
+  overflow: visible;
+  background: #e9e5dc;
+  border: 1px solid var(--border);
+}
+
+
+.profile-photo-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+  border: none;
+}
+
+.profile-photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(233, 229, 220, 0.35) 25%,
+    #e9e5dc 65%
+  );
+  border: none;
+}
+
+
+/* =================================
+   MARVÉA — BOUQUET DISPLAY SHELF
+================================= */
+
+.bouquet-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 14px;
+  padding: 24px 12px 0;
+  position: relative;
+}
+
+.shelf-bouquet {
+  min-width: 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.shelf-bouquet-art {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.shelf-bouquet-art svg {
+  width: 100%;
+  max-width: 150px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.shelf-month {
+  color: var(--navy);
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  margin: 10px 0 3px;
+}
+
+.shelf-count {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.shelf-board {
+  grid-column: 1 / -1;
+  height: 13px;
+  background: linear-gradient(
+    to bottom,
+    #c9a77d,
+    #a98259
+  );
+  border-top: 2px solid #dfc29a;
+  border-bottom: 3px solid #896541;
+  border-radius: 2px;
+  box-shadow: 0 7px 10px rgba(16, 27, 43, 0.12);
+  margin-top: -20px;
+  position: relative;
+  z-index: 2;
+}
+
+.shelf-shadow {
+  grid-column: 1 / -1;
+  height: 15px;
+  background: radial-gradient(
+    ellipse,
+    rgba(16, 27, 43, 0.10),
+    transparent 70%
+  );
+  margin-top: -10px;
+}
+
+.empty-shelf {
+  padding: 45px 15px 0;
+  text-align: center;
+}
+
+.shelf-empty-message {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
+  padding-bottom: 25px;
+}
+
+.shelf-empty-message span {
+  display: block;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.empty-shelf .shelf-board {
+  margin-top: 0;
+}
+
+/* =================================
+   MARVÉA — FALLING PETALS
+================================= */
+
+.petal-animation {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -25px;
+  width: 11px;
+  height: 17px;
+  border-radius: 80% 10% 80% 10%;
+  opacity: 0;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(50vh) translateX(25px) rotate(180deg);
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(-30px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* =================================
+   MARVÉA — RESET CONFIRMATION
+================================= */
+
+.reset-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 30, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10000;
+}
+
+.reset-overlay.open {
+  display: flex;
+}
+
+.reset-modal {
+  width: 100%;
+  max-width: 330px;
+  background: var(--cream);
+  padding: 35px 24px 28px;
+  text-align: center;
+  border: 1px solid var(--gold);
+  box-shadow: 0 15px 45px rgba(0,0,0,.25);
+  animation: resetAppear .25s ease;
+}
+
+.reset-flower {
+  display: block;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.reset-modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.reset-message {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 12px 0 25px;
+}
+
+.reset-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reset-actions button {
+  width: 100%;
+  padding: 13px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+}
+
+.reset-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+
+.reset-confirm {
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  color: var(--cream);
+}
+
+@keyframes resetAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   MARVÉA — ACCOUNT PROFILE
+================================= */
+
+.account-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  margin: 20px 0 30px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.profile-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--cream);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--navy);
+}
+
+.profile-avatar span {
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.profile-avatar small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.profile-avatar-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-identity {
+  margin: 18px 0;
+}
+
+.profile-identity h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.profile-identity p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-profile .setting-btn {
+  width: 100%;
+  max-width: 220px;
+}
+
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-settings .setting-btn {
+  width: 100%;
+}
+
+
+/* =================================
+   MARVÉA — EDIT PROFILE MODAL
+================================= */
+
+.edit-profile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(16, 27, 43, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.edit-profile-overlay[hidden] {
+  display: none;
+}
+
+.edit-profile-modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 23px;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.edit-profile-modal h2 {
+  margin: 5px 0 25px;
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.edit-profile-modal label {
+  display: block;
+  margin: 16px 0 7px;
+  color: var(--navy);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.edit-profile-modal input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.edit-profile-modal input:focus {
+  border-color: var(--gold);
+}
+
+.username-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 13px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.username-field:focus-within {
+  border-color: var(--gold);
+}
+
+.username-field span {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.username-field input {
+  border: none;
+  background: transparent;
+}
+
+.username-field input:focus {
+  border: none;
+}
+
+.username-message {
+  min-height: 16px;
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.edit-profile-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-profile-actions button {
+  flex: 1;
+  padding: 13px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+
+#cancelProfileEdit {
+  color: var(--navy);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+#saveProfileEdit {
+  color: var(--cream);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+
+/* =================================
+   MARVÉA — ACCOUNT SCREEN
+================================= */
+
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: var(--cream);
+}
+
+.auth-screen[hidden] {
+  display: none;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 390px;
+}
+
+.auth-eyebrow {
+  margin-bottom: 38px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.auth-panel h1 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.auth-panel > p:not(.auth-eyebrow):not(.auth-switch) {
+  margin-bottom: 38px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+#authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+#authForm label {
+  margin-top: 12px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+#authForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+}
+
+#authForm input:focus {
+  border-color: var(--gold);
+}
+
+#authMessage {
+  min-height: 18px;
+  margin: 5px 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+#authSubmit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--cream);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.auth-switch {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+#authSwitch {
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+  
+  
+/* =================================
+   MARVÉA — FINAL PROFILE DESIGN
+================================= */
+
+#profile > h1 {
+  display: none;
+}
+
+#profile > .eyebrow {
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* Profile card */
+.account-profile {
+  display: block;
+  padding: 15px;
+  margin: 10px 0 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+/* Photo, name and edit button */
+.profile-main {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.profile-upload {
+  display: block;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.profile-avatar,
+.profile-avatar-image {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  color: var(--gold);
+}
+
+.profile-avatar span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.profile-avatar small {
+  font-size: 8px;
+  letter-spacing: .5px;
+}
+
+.profile-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.profile-identity h2 {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity p {
+  margin: 0;
+  color: #a58a5b;
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+
+/* Edit profile button */
+.profile-edit-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 88px;
+  margin: 0 0 0 auto;
+  padding: 11px 12px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.profile-edit-btn span:last-child {
+  display: none;
+}
+
+.profile-edit-btn:active {
+  opacity: .8;
+}
+
+/* Settings */
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.profile-settings .setting-btn {
+  margin: 0;
+  padding: 13px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* PROFILE SPACING FIX */
+
+.account-profile {
+  margin-bottom: 10px !important;
+  padding-bottom: 12px !important;
+}
+
+.profile-settings {
+  margin-top: 0 !important;
+  gap: 6px !important;
+}
+
+.profile-settings .setting-btn {
+  margin-bottom: 0 !important;
+}
+
+
+/* PROFILE SETTINGS — LARGER TEXT */
+
+.profile-settings .setting-btn {
+  font-size: 14px !important;
+  padding: 15px 16px !important;
+  font-weight: 500;
+  letter-spacing: .2px;
+}
+
+
+/* =================================
+   MARVÉA — PROFILE CUSTOMIZATION
+================================= */
+
+.profile-customization {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.customization-label {
+  margin: 0 0 16px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+.customization-field {
+  display: block;
+  margin: 15px 0 9px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* COLOR CHOICES */
+
+.profile-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.profile-theme {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 7px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--navy);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.profile-theme span {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.12);
+}
+
+.profile-theme.active {
+  border: 1px solid var(--gold);
+  background: #f5efe3;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* QUOTE INPUT */
+
+#profileQuote,
+#quoteSuggestions {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--navy);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+#profileQuote {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+#profileQuote:focus,
+#quoteSuggestions:focus {
+  border-color: var(--gold);
+}
+
+#quoteSuggestions {
+  margin-bottom: 18px;
+}
+
+/* LIVE PREVIEW */
+
+.profile-style-preview {
+  padding: 16px;
+  margin-top: 14px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.preview-label {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+#profileQuotePreview {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+
+/* PROFILE CARD PERSONAL QUOTE */
+
+.profile-card-quote {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   MARVÉA — PROFILE DESIGN BUTTON
+================================= */
+
+.profile-design-btn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin: 22px 0 18px;
+  padding: 16px;
+  background: #f7f3ec;
+  border: 1px solid #e8e1d6;
+  border-radius: 12px;
+  color: #101b2b;
+  text-align: left;
+  font-family: "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.profile-design-btn:active {
+  background: #eee6d9;
+  border-color: #c9a96e;
+}
+
+.profile-design-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e8dcc7;
+  color: #9b7c49;
+  font-size: 19px;
+}
+
+.profile-design-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.profile-design-text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-design-text small {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #99968e;
+}
+
+.profile-design-arrow {
+  color: #c9a96e;
+  font-size: 19px;
+}
+
+/* DESIGN MODAL */
+
+.profile-design-modal {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+/* PROFILE CARD QUOTE */
+
+.profile-card-quote {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   MARVÉA — DESIGN MODAL POLISH
+================================= */
+
+/* Keep the page behind the modal still */
+body:has(#profileDesignOverlay:not([hidden])),
+body:has(#editProfileOverlay:not([hidden])) {
+  overflow: hidden;
+}
+
+/* Modal sizing */
+.profile-design-modal {
+  width: min(100% - 32px, 480px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+.profile-design-modal::-webkit-scrollbar {
+  display: none;
+}
+
+/* Quote input */
+#profileQuote {
+  min-height: 76px;
+  max-height: 110px;
+  resize: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Preview spacing */
+.profile-style-preview {
+  margin-bottom: 20px;
+}
+
+/* SAVE AND CANCEL BUTTONS */
+.profile-design-modal .edit-profile-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.profile-design-modal .edit-profile-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+/* CANCEL */
+.profile-design-modal #cancelProfileDesign {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+/* SAVE DESIGN */
+.profile-design-modal #saveProfileDesign {
+  background: var(--navy);
+  color: var(--cream);
+  border: 1px solid var(--navy);
+}
+
+.profile-design-modal #saveProfileDesign:active {
+  background: var(--navy-light);
+}
+
+/* Mobile spacing */
+@media (max-width: 480px) {
+  .profile-design-modal .edit-profile-actions {
+    gap: 9px;
+  }
+
+  .profile-design-modal .edit-profile-actions button {
+    font-size: 10px;
+    min-height: 46px;
+  }
+}
+
+
+/* =================================
+   MARVÉA — DESIGN PRESET GALLERY
+================================= */
+
+.design-section-label {
+  margin: 24px 0 13px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+}
+
+.design-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.design-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.design-preset.active {
+  border: 1.5px solid var(--gold);
+  background: #f8f3e9;
+  box-shadow: 0 0 0 2px rgba(201,169,110,.15);
+}
+
+.design-mini {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* Miniature decorations */
+
+.mini-stars,
+.mini-flower,
+.mini-leaf,
+.mini-cloud {
+  position: absolute;
+  font-size: 16px;
+}
+
+.mini-stars {
+  top: 12px;
+  color: #d8bd83;
+}
+
+.mini-flower {
+  top: 10px;
+  right: 13px;
+  color: #b88b91;
+}
+
+.bottom-flower {
+  top: auto;
+  right: auto;
+  bottom: 9px;
+  left: 13px;
+}
+
+.mini-leaf {
+  top: 10px;
+  right: 13px;
+  color: #758c70;
+  font-size: 21px;
+}
+
+.bottom-leaf {
+  top: auto;
+  right: auto;
+  bottom: 8px;
+  left: 13px;
+  transform: rotate(180deg);
+}
+
+.mini-cloud {
+  top: 9px;
+  color: #fffdf9;
+  font-size: 22px;
+}
+
+.mini-line {
+  width: 48%;
+  height: 1px;
+  margin: 7px 0;
+  background: currentColor;
+  opacity: .4;
+}
+
+.mini-quote {
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* PRESET 1 — MIDNIGHT */
+
+.midnight-mini {
+  background: linear-gradient(145deg, #101b2b, #263b52);
+  color: #f7f3ec;
+  border: 1px solid #c9a96e;
+}
+
+.midnight-mini .mini-stars {
+  color: #d6b878;
+}
+
+/* PRESET 2 — IVORY */
+
+.ivory-mini {
+  background: linear-gradient(145deg, #fffdf8, #eee4d4);
+  color: #544638;
+}
+
+.ivory-mini .mini-flower {
+  color: #b78b91;
+}
+
+/* PRESET 3 — BOTANICAL */
+
+.sage-mini {
+  background: linear-gradient(145deg, #e8eee3, #cbd9c5);
+  color: #405342;
+}
+
+.sage-mini .mini-leaf {
+  color: #6d856c;
+}
+
+/* PRESET 4 — BLUE HOUR */
+
+.blue-mini {
+  background: linear-gradient(145deg, #dce6ed, #a9c0d1);
+  color: #354c60;
+}
+
+/* PRESET 5 — BLUSH */
+
+.blush-mini {
+  background: linear-gradient(145deg, #f2e5e6, #e3c9ce);
+  color: #76515d;
+}
+
+/* DESIGN NAMES */
+
+.design-name {
+  display: block;
+  width: 100%;
+  color: var(--navy);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* EDITOR SPACING */
+
+.design-editor-section {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+}
+
+/* MOBILE */
+
+@media (max-width: 360px) {
+  .design-gallery {
+    gap: 9px;
+  }
+
+  .design-mini {
+    height: 95px;
+  }
+
+  .design-name {
+    font-size: 10px;
+  }
+}
+
+
+/* =================================
+   MARVÉA — LUXURY PROFILE THEMES
+================================= */
+
+.account-profile,
+.profile-style-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(201, 169, 110, .28);
+}
+
+/* Keep profile content above decorations */
+.account-profile .profile-main,
+.account-profile .profile-card-quote,
+.profile-style-preview > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Decorative layers */
+.account-profile::before,
+.account-profile::after,
+.profile-style-preview::before,
+.profile-style-preview::after {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  white-space: pre;
+  line-height: 1.5;
+}
+
+/* MIDNIGHT ELEGANCE */
+.account-profile[data-theme="midnight"],
+.profile-style-preview[data-theme="midnight"] {
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(201,169,110,.16) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 75%, rgba(201,169,110,.13) 0 2px, transparent 3px),
+    linear-gradient(145deg, #101b2b, #1c2b40);
+}
+
+.account-profile[data-theme="midnight"]::before,
+.profile-style-preview[data-theme="midnight"]::before {
+  content: "✦       ·       ✧\A    ·       ✧       ·\A✧       ·       ✦";
+  top: 12px;
+  right: 15px;
+  color: #c9a96e;
+  font-size: 12px;
+  letter-spacing: 5px;
+  opacity: .75;
+}
+
+.account-profile[data-theme="midnight"]::after,
+.profile-style-preview[data-theme="midnight"]::after {
+  content: "☾";
+  bottom: 5px;
+  right: 20px;
+  color: #c9a96e;
+  font-size: 52px;
+  opacity: .2;
+}
+
+/* IVORY BLOOM */
+.account-profile[data-theme="cream"],
+.profile-style-preview[data-theme="cream"] {
+  background-image:
+    radial-gradient(circle at 90% 15%, rgba(201,169,110,.14), transparent 30%),
+    linear-gradient(135deg, #fffdf8, #f3eadb);
+}
+
+.account-profile[data-theme="cream"]::before,
+.profile-style-preview[data-theme="cream"]::before {
+  content: "❀  ·  ✿\A  ✧   ❁   ·\A❀  ·  ✿";
+  top: 8px;
+  right: 12px;
+  color: #b99b68;
+  font-size: 17px;
+  line-height: 1.8;
+  opacity: .48;
+}
+
+.account-profile[data-theme="cream"]::after,
+.profile-style-preview[data-theme="cream"]::after {
+  content: "❧";
+  bottom: -13px;
+  left: 12px;
+  color: #b99b68;
+  font-size: 75px;
+  transform: rotate(-18deg);
+  opacity: .22;
+}
+
+/* BOTANICAL */
+.account-profile[data-theme="sage"],
+.profile-style-preview[data-theme="sage"] {
+  background-image:
+    radial-gradient(circle at 8% 90%, rgba(113,139,112,.16), transparent 35%),
+    linear-gradient(140deg, #edf1e8, #dce5d7);
+}
+
+.account-profile[data-theme="sage"]::before,
+.profile-style-preview[data-theme="sage"]::before {
+  content: "❧\A  ❀\A    ❧";
+  top: 4px;
+  right: 15px;
+  color: #718b70;
+  font-size: 25px;
+  line-height: 1.3;
+  opacity: .48;
+}
+
+.account-profile[data-theme="sage"]::after,
+.profile-style-preview[data-theme="sage"]::after {
+  content: "❦";
+  bottom: -20px;
+  left: 12px;
+  color: #718b70;
+  font-size: 82px;
+  opacity: .2;
+}
+
+
+/* =================================
+   BLUE HOUR
+================================= */
+
+.account-profile[data-theme="blue"],
+.profile-style-preview[data-theme="blue"] {
+  background-image:
+    radial-gradient(circle at 85% 18%, rgba(255,255,255,.65), transparent 24%),
+    radial-gradient(circle at 12% 85%, rgba(100,127,155,.18), transparent 35%),
+    linear-gradient(145deg, #edf3f7, #dce6ed);
+}
+
+.account-profile[data-theme="blue"]::before,
+.profile-style-preview[data-theme="blue"]::before {
+  content: "✧   ·   ☾\A  ·   ✦   ·\A✧   ·   ✧";
+  top: 12px;
+  right: 15px;
+  color: #718da8;
+  font-size: 15px;
+  letter-spacing: 4px;
+  line-height: 1.8;
+  opacity: .65;
+}
+
+.account-profile[data-theme="blue"]::after,
+.profile-style-preview[data-theme="blue"]::after {
+  content: "☁";
+  bottom: -18px;
+  left: 15px;
+  color: #7896b0;
+  font-size: 78px;
+  opacity: .2;
+}
+
+/* =================================
+   BLUSH LETTER
+================================= */
+
+.account-profile[data-theme="blush"],
+.profile-style-preview[data-theme="blush"] {
+  background-image:
+    radial-gradient(circle at 90% 15%, rgba(185,135,145,.17), transparent 30%),
+    linear-gradient(145deg, #f8eef0, #eadde0);
+}
+
+.account-profile[data-theme="blush"]::before,
+.profile-style-preview[data-theme="blush"]::before {
+  content: "♡   ·   ✿\A  ✧   ♡   ·\A✿   ·   ♡";
+  top: 10px;
+  right: 14px;
+  color: #b98791;
+  font-size: 15px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  opacity: .58;
+}
+
+.account-profile[data-theme="blush"]::after,
+.profile-style-preview[data-theme="blush"]::after {
+  content: "❀";
+  bottom: -17px;
+  left: 15px;
+  color: #b98791;
+  font-size: 78px;
+  opacity: .22;
+}
+
+/* =================================
+   LUXURY FINISHING DETAILS
+================================= */
+
+.account-profile {
+  box-shadow: 0 12px 30px rgba(16, 27, 43, .07);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+
+.account-profile::marker {
+  content: "";
+}
+
+.account-profile .profile-card-quote {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(201,169,110,.35);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.profile-style-preview {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+
+/* =================================
+   MARVÉA — PIN ACCOUNT MENU
+================================= */
+
+.pin-account-menu {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 10000;
+}
+
+.pin-account-trigger {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(201, 169, 110, .42);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .055);
+  color: var(--gold);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.pin-account-trigger:hover,
+.pin-account-trigger[aria-expanded="true"] {
+  background: rgba(201, 169, 110, .15);
+  border-color: var(--gold);
+}
+
+.pin-account-trigger:active {
+  transform: scale(.96);
+}
+
+.pin-account-trigger svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin-account-dropdown {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 142px;
+  padding: 5px;
+  border: 1px solid rgba(201, 169, 110, .35);
+  border-radius: 11px;
+  background: #17263a;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+
+.pin-account-dropdown[hidden] {
+  display: none;
+}
+
+.pin-account-dropdown button {
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #f4eee4;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pin-account-dropdown button:hover,
+.pin-account-dropdown button:focus-visible {
+  outline: none;
+  background: rgba(201, 169, 110, .13);
+  color: var(--gold);
+}
+
+
+
+/* =================================
+   MARVÉA MAIL — FLOATING MAILBOX
+   VISUAL PROTOTYPE
+================================= */
+.mailbox-fab {
+  position: fixed;
+  z-index: 40;
+  right: max(18px, calc((100vw - 480px)/2 + 18px));
+  bottom: 151px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 7px rgba(16,27,43,.19));
+  animation: mailboxFloat 4.5s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.mail-bubble {
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201,169,110,.9);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%,rgba(255,255,255,.98),rgba(255,253,248,.94) 38%,rgba(231,218,195,.96) 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.95),
+    inset 0 -4px 8px rgba(155,124,77,.12),
+    0 4px 12px rgba(16,27,43,.12);
+}
+.mail-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201,169,110,.34);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mail-bubble::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 12px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  filter: blur(2px);
+  transform: rotate(-28deg);
+}
+.mail-bubble-envelope {
+  position: relative;
+  width: 31px;
+  height: 22px;
+  margin-top: 2px;
+  overflow: hidden;
+  border: 1px solid #c5a36d;
+  border-radius: 4px;
+  background: linear-gradient(145deg,#263c56,#101b2b);
+  box-shadow: 0 3px 5px rgba(16,27,43,.18);
+}
+.mail-bubble-envelope::before,
+.mail-bubble-envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: -1px;
+  width: 22px;
+  height: 22px;
+  border-top: 1px solid rgba(229,201,149,.9);
+  background: linear-gradient(135deg,#30445b,#17263a);
+}
+.mail-bubble-envelope::before {
+  left: -11px;
+  transform: rotate(45deg);
+}
+.mail-bubble-envelope::after {
+  right: -11px;
+  transform: rotate(-45deg);
+}
+.mail-bubble-flap {
+  position: absolute;
+  z-index: 2;
+  left: 4px;
+  top: -12px;
+  width: 21px;
+  height: 21px;
+  border-right: 1px solid #d8bd89;
+  border-bottom: 1px solid #d8bd89;
+  background: linear-gradient(135deg,#f5e8cd,#d7bd8e);
+  transform: rotate(45deg);
+}
+.mail-bubble-seal {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e7d1a4;
+  border-radius: 50%;
+  background: #b58d53;
+  color: #fffaf0;
+  font-size: 6px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.mailbox-count {
+  position: absolute;
+  z-index: 5;
+  right: -1px;
+  top: -1px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--cream);
+  border-radius: 20px;
+  background: #9f5c53;
+  color: #fffdf9;
+  font: 600 9px "DM Sans",sans-serif;
+  box-shadow: 0 2px 4px rgba(0,0,0,.18);
+}
+.mailbox-count[hidden] { display: none; }
+@keyframes mailboxFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.mailbox-fab:focus-visible {
+  outline: 2px solid #c9a96e;
+  outline-offset: 4px;
+  border-radius: 9px;
+}
+@media (max-width:350px) {
+  .mailbox-fab { right: 12px; bottom: 145px; }
+}
+.mail-overlay,.mail-compose-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  display: none; align-items: flex-end; justify-content: center;
+  padding: 0; background: rgba(8,17,29,.72); backdrop-filter: blur(7px);
+}
+.mail-overlay.open,.mail-compose-overlay.open { display: flex; }
+.mail-panel {
+  width: 100%; max-width: 480px; height: min(88vh,760px);
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid rgba(201,169,110,.55); border-bottom: 0;
+  border-radius: 20px 20px 0 0; background: var(--cream);
+  animation: mailRise .28s ease;
+}
+@keyframes mailRise { from { transform: translateY(35px);opacity:.6 } to { transform:translateY(0);opacity:1 } }
+.mail-header,.mail-compose-head {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:25px 22px 18px; border-bottom:1px solid var(--border);
+}
+.mail-eyebrow { color:var(--gold);font-size:8px;letter-spacing:2px;margin-bottom:7px; }
+.mail-header h2,.mail-compose-head h2 {
+  font:400 30px "Playfair Display",serif;color:var(--navy);
+}
+.mail-subtitle { color:#85837d;font-size:11px;margin-top:5px; }
+.mail-close {
+  width:34px;height:34px;border:1px solid var(--border);border-radius:50%;
+  background:transparent;color:var(--navy);font-size:23px;line-height:1;
+}
+.mail-tabs {
+  display:flex;gap:5px;overflow-x:auto;padding:12px 15px;
+  border-bottom:1px solid var(--border);scrollbar-width:none;
+}
+.mail-tab {
+  flex:0 0 auto;padding:9px 12px;border:1px solid transparent;border-radius:20px;
+  background:transparent;color:#85837d;font-size:10px;
+}
+.mail-tab.active { color:var(--navy);border-color:rgba(201,169,110,.5);background:#fffdf9; }
+.mail-content { flex:1;overflow-y:auto;padding:17px 18px 25px; }
+.mail-empty { min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center; }
+.mail-empty-icon { color:var(--gold);font-size:42px;margin-bottom:13px; }
+.mail-empty h3 { font:400 22px "Playfair Display",serif; }
+.mail-empty p { max-width:230px;color:#85837d;font-size:11px;line-height:1.7;margin-top:8px; }
+.mail-footer {
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border);background:#fffdf9;
+}
+.mail-security-note { color:#99968e;font-size:8px;letter-spacing:1px; }
+.mail-compose {
+  padding:12px 16px;border:0;border-radius:4px;background:var(--navy);
+  color:var(--gold);font-size:9px;letter-spacing:1px;
+}
+.mail-compose-overlay { z-index:310;align-items:center;padding:18px; }
+.mail-compose-card {
+  width:100%;max-width:460px;max-height:90vh;overflow:auto;
+  padding-bottom:20px;border:1px solid rgba(201,169,110,.55);
+  border-radius:15px;background:var(--cream);animation:mailRise .25s ease;
+}
+.mail-field { display:block;margin:17px 22px;color:#89867f;font-size:9px;letter-spacing:1.4px; }
+.mail-field input,.mail-field textarea {
+  display:block;width:100%;margin-top:8px;padding:13px;
+  border:1px solid var(--border);border-radius:4px;background:#fffdf9;
+  color:var(--navy);font-size:12px;letter-spacing:normal;
+}
+.mail-field textarea { min-height:150px;resize:vertical;line-height:1.7; }
+.mail-compose-card > .mail-compose { display:block;width:calc(100% - 44px);margin:15px 22px 0;padding:15px; }
+.mail-prototype-note { margin:0 22px;color:#89867f;font-size:10px;line-height:1.6; }
+.mail-draft-card {
+  padding:15px;margin-bottom:10px;border:1px solid var(--border);background:#fffdf9;
+}
+.mail-draft-card strong { display:block;font:400 17px "Playfair Display",serif; }
+.mail-draft-card p { margin-top:6px;color:#77756e;font-size:11px;line-height:1.6;white-space:pre-wrap; }
+.mail-draft-meta { color:var(--gold);font-size:8px;letter-spacing:1px;margin-bottom:7px; }
+.mail-draft-actions { display:flex;justify-content:flex-end;margin-top:10px; }
+.mail-draft-actions button { padding:7px 10px;border:1px solid var(--border);background:transparent;color:var(--navy);font-size:9px; }
+@media (max-width:350px) {
+  .mailbox-fab { right:13px;bottom:145px;transform:scale(.92); }
+  .mail-footer { align-items:flex-start;flex-direction:column; }
+}
+
+
+/* =========================================
+   MARVÉA MAIL — REFINED MOBILE LETTER STUDIO
+   UI refresh · preserves existing Mail IDs
+========================================= */
+.mail-overlay {
+  z-index: 300;
+  padding: max(10px, env(safe-area-inset-top)) 10px 0;
+  align-items: flex-end;
+  background: rgba(10, 19, 31, .62);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.mail-panel {
+  width: min(100%, 620px);
+  height: min(94dvh, 900px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - 8px);
+  border: 1px solid rgba(181, 141, 83, .34);
+  border-bottom: 0;
+  border-radius: 25px 25px 0 0;
+  background: #f7f2e9;
+  box-shadow: 0 -18px 55px rgba(16, 27, 43, .16);
+}
+.mail-header {
+  position: relative;
+  padding: 27px 23px 21px;
+  background: linear-gradient(135deg, #fbf7f0 0%, #f4eee4 100%);
+  border-bottom: 1px solid rgba(181, 141, 83, .18);
+}
+.mail-heading-copy { min-width: 0; }
+.mail-eyebrow {
+  margin: 0 0 9px;
+  color: #b08d55;
+  font-size: 9px;
+  letter-spacing: 2.7px;
+  font-weight: 600;
+}
+.mail-header h2 {
+  margin: 0;
+  color: #17263a;
+  font-size: clamp(34px, 8vw, 43px);
+  line-height: 1.08;
+  letter-spacing: -.8px;
+}
+.mail-subtitle {
+  margin-top: 9px;
+  color: #85827b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mail-secure-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #8b806c;
+  font-size: 8px;
+  letter-spacing: 1.45px;
+  font-weight: 600;
+}
+.mail-secure-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8c9b7c;
+  box-shadow: 0 0 0 3px rgba(140, 155, 124, .13);
+}
+.mail-close {
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(181, 141, 83, .28);
+  background: rgba(255, 253, 249, .72);
+  color: #17263a;
+  font-size: 24px;
+  transition: background .18s ease, transform .18s ease;
+}
+.mail-close:active { transform: scale(.94); }
+.mail-section-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 23px 0;
+  color: #a58b61;
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.mail-section-rule {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(181,141,83,.28), transparent);
+}
+.mail-tabs {
+  gap: 7px;
+  padding: 12px 18px 15px;
+  border-bottom: 1px solid rgba(181, 141, 83, .2);
+  background: #f7f2e9;
+  overscroll-behavior-x: contain;
+}
+.mail-tab {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  color: #817e77;
+  font-size: 11px;
+  letter-spacing: .1px;
+  transition: all .18s ease;
+}
+.mail-tab.active {
+  border-color: rgba(181, 141, 83, .42);
+  background: #fffdf9;
+  color: #17263a;
+  box-shadow: 0 3px 10px rgba(28, 37, 49, .04);
+}
+.mail-content {
+  padding: 18px 18px 28px;
+  background: #f7f2e9;
+  overscroll-behavior: contain;
+}
+.mail-draft-card {
+  position: relative;
+  margin: 0 0 13px;
+  padding: 20px 18px 17px;
+  border: 1px solid rgba(176, 155, 120, .28);
+  border-radius: 2px;
+  background: #fffdf9;
+  box-shadow: 0 5px 18px rgba(28, 37, 49, .035);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.mail-draft-card:active {
+  border-color: rgba(181, 141, 83, .5);
+  box-shadow: 0 7px 20px rgba(28, 37, 49, .07);
+}
+.mail-draft-meta {
+  margin-bottom: 10px;
+  color: #b19a70;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 1.35px;
+  overflow-wrap: anywhere;
+}
+.mail-draft-card > strong {
+  color: #17263a;
+  font: 400 21px/1.3 "Playfair Display", serif;
+}
+.mail-draft-card > h3 {
+  margin: 2px 0 8px;
+  color: #17263a;
+  font: 400 25px/1.25 "Playfair Display", serif;
+  overflow-wrap: anywhere;
+}
+.mail-draft-card > p {
+  margin-top: 8px;
+  color: #77756e;
+  font-size: 12px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.mail-draft-actions { margin-top: 17px; }
+.mail-draft-actions button {
+  min-height: 39px;
+  padding: 9px 14px;
+  border: 1px solid rgba(176, 155, 120, .35);
+  background: #fffdf9;
+  color: #17263a;
+  font-size: 9px;
+  letter-spacing: .45px;
+  transition: all .18s ease;
+}
+.mail-draft-actions button:active {
+  background: #17263a;
+  color: #e3c995;
+}
+.mail-empty {
+  min-height: 270px;
+  padding: 25px 20px;
+}
+.mail-empty-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  margin-bottom: 18px;
+  border: 1px solid rgba(181, 141, 83, .32);
+  border-radius: 50%;
+  color: #b58d53;
+  font-size: 25px;
+}
+.mail-empty h3 {
+  color: #17263a;
+  font-size: 25px;
+}
+.mail-empty p {
+  max-width: 260px;
+  color: #85827b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.mail-footer {
+  min-height: 76px;
+  padding: 14px 19px calc(14px + env(safe-area-inset-bottom));
+  background: #fffdf9;
+  border-top: 1px solid rgba(181, 141, 83, .2);
+}
+.mail-security-note {
+  color: #99948a;
+  font-size: 8px;
+  letter-spacing: 1.35px;
+}
+.mail-compose {
+  min-height: 45px;
+  padding: 12px 17px;
+  border: 1px solid #17263a;
+  border-radius: 5px;
+  background: #17263a;
+  color: #d7bd8d;
+  font-size: 10px;
+  letter-spacing: .8px;
+  box-shadow: 0 5px 13px rgba(23, 38, 58, .12);
+  transition: transform .18s ease, background .18s ease;
+}
+.mail-compose:active { transform: translateY(1px); background: #223750; }
+.mail-compose:disabled { opacity: .65; cursor: wait; }
+.mail-compose-overlay {
+  z-index: 310;
+  align-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  background: rgba(10, 19, 31, .68);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.mail-compose-card {
+  max-height: min(92dvh, 850px);
+  padding-bottom: 22px;
+  border: 1px solid rgba(181, 141, 83, .38);
+  border-radius: 17px;
+  background: #f8f3eb;
+  box-shadow: 0 18px 60px rgba(0,0,0,.2);
+}
+.mail-compose-head {
+  padding: 23px 22px 17px;
+  background: linear-gradient(135deg, #fbf7f0, #f3ecdf);
+}
+.mail-compose-head h2 {
+  margin: 0;
+  font-size: 29px;
+}
+.mail-compose-subtitle {
+  margin-top: 6px;
+  color: #85827b;
+  font-size: 11px;
+}
+.mail-field {
+  margin: 18px 22px;
+  color: #9a8766;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+.mail-field input, .mail-field textarea {
+  box-sizing: border-box;
+  min-height: 45px;
+  padding: 13px 14px;
+  border: 1px solid rgba(176, 155, 120, .35);
+  border-radius: 5px;
+  background: #fffdf9;
+  color: #17263a;
+  font: 400 13px/1.6 "DM Sans", sans-serif;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.mail-field input:focus, .mail-field textarea:focus {
+  outline: none;
+  border-color: rgba(181, 141, 83, .75);
+  box-shadow: 0 0 0 3px rgba(181, 141, 83, .1);
+}
+.mail-field textarea { min-height: 165px; }
+.mail-compose-security {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 22px;
+  padding: 12px;
+  border: 1px solid rgba(181, 141, 83, .2);
+  border-radius: 5px;
+  background: rgba(255, 253, 249, .65);
+}
+.mail-security-icon { color: #b58d53; font-size: 15px; }
+.mail-compose-security p {
+  margin: 0;
+  color: #89857d;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.mail-compose-card > .mail-compose {
+  width: calc(100% - 44px);
+  margin: 15px 22px 0;
+  min-height: 47px;
+}
+.mail-compose-card > #mailSaveDraftBtn {
+  border-color: rgba(176, 155, 120, .4);
+  background: transparent;
+  color: #17263a;
+  box-shadow: none;
+}
+@media (min-width: 700px) {
+  .mail-overlay { align-items: center; padding: 24px; }
+  .mail-panel { height: min(88vh, 850px); border-bottom: 1px solid rgba(181,141,83,.34); border-radius: 23px; }
+}
+@media (max-width: 380px) {
+  .mail-header { padding: 22px 17px 17px; }
+  .mail-header h2 { font-size: 34px; }
+  .mail-tabs { padding-left: 12px; padding-right: 12px; }
+  .mail-tab { padding: 8px 12px; }
+  .mail-content { padding: 14px 12px 24px; }
+  .mail-draft-card { padding: 17px 14px 15px; }
+  .mail-footer { gap: 8px; }
+  .mail-security-note { font-size: 7px; }
+  .mail-footer > .mail-compose { padding: 11px 12px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mail-panel, .mail-compose-card, .mailbox-fab { animation: none !important; }
+  .mail-tab, .mail-close, .mail-compose, .mail-draft-card { transition: none !important; }
+}
+
+
+/* =========================================
+   MARVÉA MAIL — COMPACT LETTER DESK
+   Final overrides: no decorative motion, no horizontal page overflow.
+========================================= */
+.mail-overlay {
+  box-sizing: border-box;
+  width: 100%; max-width: 100vw;
+  padding: max(8px, env(safe-area-inset-top)) 8px 8px;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  background: rgba(12, 20, 31, .58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.mail-panel {
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  min-width: 0;
+  height: min(91dvh, 820px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  border: 1px solid rgba(181,141,83,.34);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f7f3eb;
+  box-shadow: 0 14px 45px rgba(14,25,39,.16);
+  animation: none !important;
+}
+.mail-header {
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 16px 17px 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f7f3eb;
+  border-bottom: 1px solid rgba(181,141,83,.2);
+}
+.mail-header h2 {
+  margin: 0;
+  color: #17263a;
+  font: 400 clamp(27px, 7vw, 34px)/1.1 "Playfair Display", Georgia, serif;
+  letter-spacing: -.5px;
+}
+.mail-close {
+  box-sizing: border-box;
+  flex: 0 0 38px;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+}
+.mail-tabs {
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  display: flex;
+  gap: 3px;
+  padding: 10px 9px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: #f7f3eb;
+  border-bottom: 1px solid rgba(181,141,83,.2);
+}
+.mail-tabs::-webkit-scrollbar { display: none; }
+.mail-tab {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 12px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mail-content {
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  flex: 1 1 auto;
+  padding: 13px 13px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f7f3eb;
+}
+.mail-draft-card {
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  margin: 0 0 10px;
+  padding: 16px 15px 14px;
+  border: 1px solid rgba(176,155,120,.3);
+  border-radius: 9px;
+  background: #fffefa;
+  box-shadow: 0 3px 12px rgba(28,37,49,.035);
+  animation: none !important;
+  transition: none !important;
+}
+.mail-draft-meta { font-size: 8px; letter-spacing: 1px; }
+.mail-draft-card > strong { font-size: 18px; line-height: 1.35; }
+.mail-draft-card > h3 { font-size: 23px; }
+.mail-draft-card > p { font-size: 12px; line-height: 1.6; }
+.mail-draft-actions { margin-top: 12px; }
+.mail-draft-actions button { min-height: 37px; border-radius: 5px; }
+.mail-footer {
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  min-height: 65px;
+  padding: 10px 13px calc(10px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+  background: #fffefa;
+}
+.mail-security-note { font-size: 8px; letter-spacing: 1px; }
+.mail-footer > .mail-compose {
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.mail-compose-overlay {
+  box-sizing: border-box;
+  width: 100%; max-width: 100vw;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.mail-compose-card {
+  box-sizing: border-box;
+  width: min(100%, 480px);
+  min-width: 0;
+  max-height: 92dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 13px;
+  animation: none !important;
+}
+.mail-compose-head { padding: 17px 17px 13px; }
+.mail-compose-head .mail-eyebrow,
+.mail-compose-subtitle { display: none; }
+.mail-compose-head h2 { font-size: 25px; }
+.mail-compose-security { margin: 0 17px; padding: 9px 10px; }
+.mail-compose-security p { font-size: 10px; }
+.mail-field { margin: 14px 17px; }
+.mail-compose-card > .mail-compose { width: calc(100% - 34px); margin-left: 17px; margin-right: 17px; }
+.mail-empty { min-height: 190px; padding: 18px 14px; }
+.mail-empty-icon { width: 44px; height: 44px; margin-bottom: 12px; font-size: 21px; }
+.mail-empty h3 { font-size: 22px; }
+.mail-empty p { font-size: 11px; line-height: 1.6; }
+.mail-unread-mark {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-right: 7px; color: #9b5a51;
+  font: 700 9px/1 "DM Sans", sans-serif;
+  letter-spacing: .9px; vertical-align: middle;
+}
+.mail-unread-mark::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: #b7655b; box-shadow: 0 0 0 3px rgba(183,101,91,.12);
+}
+.mail-read-mark { color: #929187; font-size: 9px; letter-spacing: .7px; }
+.mail-preview-text { margin-top: 5px; color: #77756e; font-size: 11px; line-height: 1.5; }
+.mail-preview-loading { color: #99948a; font-style: italic; }
+.mail-letter-view { overflow-wrap: anywhere; }
+.mail-letter-view > p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mail-overlay *, .mail-compose-overlay * { max-width: 100%; }
+.mail-panel, .mail-content, .mail-draft-card, .mail-compose-card { overflow-wrap: anywhere; }
+.mail-panel, .mail-compose-card, .mailbox-fab { animation: none !important; }
+.mail-tab, .mail-close, .mail-compose, .mail-draft-card { transition: none !important; }
+@media (max-width: 380px) {
+  .mail-overlay { padding-left: 6px; padding-right: 6px; }
+  .mail-panel { width: 100%; border-radius: 15px; }
+  .mail-tabs { gap: 1px; padding-left: 5px; padding-right: 5px; }
+  .mail-tab { padding-left: 10px; padding-right: 10px; font-size: 10px; }
+  .mail-content { padding: 11px 9px 16px; }
+  .mail-draft-card { padding: 14px 12px; }
+  .mail-footer { padding-left: 10px; padding-right: 10px; }
+  .mail-security-note { font-size: 7px; }
+}
+
+
+/* MARVÉA MAIL — letter reading and status polish */
+.mail-preview-text { overflow-wrap:anywhere; line-height:1.55; }
+.mail-unread-mark { display:inline-flex; align-items:center; gap:6px; color:#a34e4e; font-size:10px; font-weight:700; letter-spacing:1.1px; }
+.mail-unread-mark::before { content:""; width:7px; height:7px; border-radius:50%; background:#b85b58; box-shadow:0 0 0 3px rgba(184,91,88,.12); }
+.mail-read-mark { color:#73806b; font-size:10px; font-weight:700; letter-spacing:1.1px; }
+.mail-letter-view { animation: mailLetterReveal .28s ease-out both !important; transform-origin:top center; }
+.mail-letter-view h3 { margin:18px 0 12px; color:var(--navy); font:400 clamp(25px,6vw,34px) "Playfair Display",serif; }
+.mail-letter-body { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.85; color:#55534f; font-size:15px; }
+@keyframes mailLetterReveal { from { opacity:0; transform:translateY(12px) scale(.992); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mail-letter-view { animation:none !important; } }
+
+
+/* MARVÉA MAIL — compact reading experience */
+.mail-message-card {
+  cursor: pointer;
+  position: relative;
+  padding: 17px 16px 16px !important;
+  margin: 0 0 11px !important;
+  border-radius: 13px !important;
+  background: rgba(255,253,249,.96) !important;
+  box-shadow: 0 5px 18px rgba(16,27,43,.045);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+.mail-message-card.is-openable:active { transform: scale(.985); }
+.mail-message-card.is-unread { border-left: 3px solid #b85b58 !important; }
+.mail-message-card.is-unavailable { opacity: .72; cursor: default; }
+.mail-letter-view {
+  min-height: 100%;
+  padding: 24px 19px 30px;
+  background: #fffdf9;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  animation: mailLetterReveal .32s cubic-bezier(.2,.75,.25,1) both !important;
+}
+.mail-letter-topline {
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  color:#9b895f; font-size:9px; letter-spacing:1.1px; text-transform:uppercase;
+  padding-bottom:14px; border-bottom:1px solid var(--border);
+}
+.mail-letter-view h3 {
+  margin:25px 0 18px; color:var(--navy);
+  font:400 clamp(27px,7vw,36px)/1.2 "Playfair Display",serif;
+}
+.mail-letter-body {
+  white-space:pre-wrap; overflow-wrap:anywhere; color:#55534f;
+  font:400 15px/1.95 "DM Sans",sans-serif;
+  min-height:100px;
+}
+.mail-back-link {
+  display:inline-block; margin-top:35px; padding:10px 0;
+  color:#9b895f; text-decoration:none; font-size:10px;
+  letter-spacing:1.2px; border-bottom:1px solid var(--border);
+}
+@keyframes mailLetterReveal {
+  from { opacity:0; transform:translateY(13px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mail-letter-view { animation:none !important; }
+  .mail-message-card { transition:none !important; }
+}
+
+
+/* MARVÉA MAIL — foreground-only incoming envelope */
+.mail-arrival-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  padding: 22px; background: rgba(9,18,30,.72);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+.mail-arrival-overlay.show {
+  opacity: 1; visibility: visible; pointer-events: auto;
+}
+.mail-arrival-card {
+  width: min(100%,350px); padding: 27px 23px 24px;
+  border: 1px solid rgba(201,169,110,.58); border-radius: 18px;
+  background: linear-gradient(155deg,#fffdf8,#f3ecdf);
+  box-shadow: 0 24px 80px rgba(0,0,0,.28); text-align: center;
+  transform: translateY(14px) scale(.97); opacity: 0;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1),opacity .35s ease;
+}
+.mail-arrival-overlay.show .mail-arrival-card { transform: translateY(0) scale(1); opacity: 1; }
+.mail-arrival-kicker {
+  margin: 0 0 22px; color: #b58d53;
+  font: 700 9px/1.2 "DM Sans",sans-serif; letter-spacing: 2.2px;
+}
+.mail-arrival-envelope {
+  position: relative; width: 132px; height: 91px; margin: 0 auto 23px;
+  border: 1px solid #c4a36e; border-radius: 7px;
+  background: linear-gradient(145deg,#263b54,#101b2b);
+  box-shadow: 0 12px 22px rgba(16,27,43,.2),inset 0 1px 0 rgba(255,255,255,.18);
+  perspective: 500px; animation: mailEnvelopeArrive 1.15s cubic-bezier(.2,.8,.2,1) both;
+}
+.mail-arrival-envelope::before,.mail-arrival-envelope::after {
+  content:"";position:absolute;z-index:2;bottom:-1px;width:94px;height:94px;
+  background:linear-gradient(135deg,#344a63,#17263a);
+}
+.mail-arrival-envelope::before {
+  left:-47px;border-top:1px solid rgba(220,193,147,.85);transform:rotate(45deg);
+}
+.mail-arrival-envelope::after {
+  right:-47px;border-top:1px solid rgba(220,193,147,.85);transform:rotate(-45deg);
+}
+.mail-arrival-back {
+  position:absolute;inset:0;z-index:1;border-radius:6px;
+  background:linear-gradient(135deg,#f8efde,#d8c29b);
+  clip-path:polygon(0 0,100% 0,50% 56%);
+}
+.mail-arrival-paper {
+  position:absolute;z-index:1;left:15px;right:15px;top:9px;height:67px;
+  border-radius:3px;background:#fffdf7;box-shadow:0 2px 7px rgba(0,0,0,.12);
+  transition:transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.mail-arrival-flap {
+  position:absolute;z-index:4;left:0;top:-1px;width:0;height:0;
+  border-left:65px solid transparent;border-right:65px solid transparent;
+  border-top:54px solid #e8d5b2;transform-origin:50% 0;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.12));transition:transform .65s ease;
+}
+.mail-arrival-seal {
+  position:absolute;z-index:5;left:50%;top:28px;width:25px;height:25px;
+  display:grid;place-items:center;border:1px solid #ead6ad;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#d8b979,#9e7440);
+  color:#fffaf0;font-size:12px;transform:translateX(-50%);
+  box-shadow:0 2px 5px rgba(0,0,0,.2);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mail-arrival-card h2 { margin:0;color:#17263a;font:400 26px/1.2 "Playfair Display",Georgia,serif; }
+.mail-arrival-sender {
+  margin:9px 0 18px;color:#9b8765;
+  font:700 9px/1.4 "DM Sans",sans-serif;letter-spacing:1.4px;
+}
+.mail-arrival-open {
+  min-height:42px;padding:0 20px;border:1px solid #b58d53;border-radius:5px;
+  background:#17263a;color:#f5e8cd;font:600 9px "DM Sans",sans-serif;letter-spacing:1.5px;
+}
+.mail-arrival-overlay.opening .mail-arrival-paper { transform:translateY(-34px); }
+.mail-arrival-overlay.opening .mail-arrival-flap { transform:rotateX(180deg); }
+.mail-arrival-overlay.opening .mail-arrival-seal {
+  opacity:0;transform:translate(-50%,-8px) scale(.7);
+}
+ .mail-arrival-overlay.opening .mail-arrival-card { transform:translateY(-18px) scale(.96);opacity:1;background:transparent;border-color:transparent;box-shadow:none; }
+.mail-arrival-overlay.opening .mail-arrival-kicker,
+.mail-arrival-overlay.opening .mail-arrival-card h2,
+.mail-arrival-overlay.opening .mail-arrival-sender { opacity:0; transition:opacity .18s ease; }
+/* The opened envelope physically travels into the floating Mail button. */
+.mail-arrival-envelope {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.mail-arrival-overlay.fly-to-mail {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .78s ease;
+}
+.mail-arrival-overlay.fly-to-mail .mail-arrival-envelope {
+  animation: none !important;
+  transform: translate3d(var(--mail-fly-x, 0px),var(--mail-fly-y, 0px),0) scale(.16) rotate(14deg);
+  opacity: 0;
+  transition: transform .78s cubic-bezier(.2,.72,.22,1), opacity .68s ease;
+}
+.mailbox-fab.mail-arrival-pulse {
+  animation: mailFabArrivalPulse .82s ease-in-out 1;
+}
+@keyframes mailFabArrivalPulse {
+  0% { transform:scale(1); filter:brightness(1); }
+  45% { transform:scale(1.16); filter:brightness(1.35); }
+  100% { transform:scale(1); filter:brightness(1); }
+}
+@keyframes mailEnvelopeArrive {
+  0% { opacity:0;transform:translateY(25px) rotate(-8deg) scale(.82); }
+  65% { opacity:1;transform:translateY(-5px) rotate(2deg) scale(1.035); }
+  100% { opacity:1;transform:translateY(0) rotate(-2deg) scale(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mail-arrival-overlay,.mail-arrival-card,.mail-arrival-envelope,
+  .mail-arrival-paper,.mail-arrival-flap,.mail-arrival-seal {
+    animation:none!important;transition:none!important;
+  }
+}
+
+
+/* MARVÉA integrated interaction polish */
+.mail-letter-card { cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.mail-letter-card:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+.mail-letter-card:active { transform:scale(.99); }
+.mail-letter-card .mail-preview-text { overflow-wrap:anywhere; }
+.keepsake-switch { display:flex; gap:8px; margin:20px 0 16px; }
+.keepsake-switch-btn {
+  flex:1; min-height:40px; border:1px solid var(--border);
+  background:var(--white); color:var(--navy); font-size:9px;
+  letter-spacing:1px; padding:10px 8px;
+}
+.keepsake-switch-btn.active { background:var(--navy); color:var(--gold); border-color:var(--navy); }
+.marvea-dialog-overlay {
+  position:fixed; inset:0; z-index:900; display:flex; align-items:center; justify-content:center;
+  padding:22px; background:rgba(9,18,30,.68); backdrop-filter:blur(8px);
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .22s ease,visibility .22s ease;
+}
+.marvea-dialog-overlay.open { opacity:1; visibility:visible; pointer-events:auto; }
+.marvea-dialog-card {
+  width:min(100%,370px); padding:25px 22px; border:1px solid rgba(201,169,110,.55);
+  border-radius:14px; background:linear-gradient(155deg,#fffdf8,#f3ecdf);
+  box-shadow:0 22px 70px rgba(0,0,0,.3); color:#17263a;
+}
+.marvea-dialog-kicker { color:#a98755; font-size:9px; letter-spacing:2px; margin-bottom:13px; }
+.marvea-dialog-card h2 { font:400 25px/1.25 "Playfair Display",Georgia,serif; margin-bottom:10px; }
+.marvea-dialog-card p:not(.marvea-dialog-kicker) { color:#6f6b63; font-size:12px; line-height:1.75; white-space:pre-wrap; }
+.marvea-dialog-actions { display:flex; gap:9px; margin-top:22px; }
+.marvea-dialog-actions button {
+  flex:1; min-height:42px; border:1px solid #c9a96e; background:#17263a; color:#f7f3ec;
+  font-size:9px; letter-spacing:1px; padding:9px;
+}
+.marvea-dialog-actions button:first-child { background:transparent; color:#17263a; }
+.marvea-dialog-actions button.danger { background:#8e4f4f; border-color:#8e4f4f; color:#fff; }
+#shareKeepsakeForm .mail-field { display:block; margin-top:17px; }
+#shareKeepsakeForm .mail-field input { width:100%; margin-top:8px; }
+#sharedKeepsakeList[hidden], #keepsakeList[hidden] { display:none!important; }
+@media (prefers-reduced-motion:reduce) {
+  .mail-letter-card,.marvea-dialog-overlay { transition:none!important; }
+}
+
+
+/* =========================================
+   MARVÉA MAIL — INTERACTIVE ENVELOPE + PAPER STUDIO
+   ========================================= */
+.mail-arrival-card { position:relative; }
+.mail-arrival-close {
+  position:absolute; top:10px; right:11px; z-index:8;
+  width:34px; height:34px; border:1px solid rgba(181,141,83,.28);
+  border-radius:50%; background:rgba(255,253,249,.82); color:#17263a;
+  font:400 23px/1 "DM Sans",sans-serif; cursor:pointer;
+}
+.mail-arrival-actions { display:flex; justify-content:center; gap:9px; margin-top:17px; }
+.mail-arrival-open { min-width:142px; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+.mail-arrival-later {
+  min-height:42px; padding:0 17px; border:1px solid rgba(181,141,83,.45);
+  border-radius:5px; background:transparent; color:#665b49;
+  font:600 9px "DM Sans",sans-serif; letter-spacing:1.3px; cursor:pointer;
+}
+.mail-arrival-open:active,.mail-arrival-later:active,.mail-arrival-close:active { transform:scale(.97); }
+.mail-arrival-open:disabled,.mail-arrival-later:disabled,.mail-arrival-close:disabled { opacity:.55; }
+.mail-arrival-overlay.opening .mail-arrival-envelope { animation:mailEnvelopeOpen .72s cubic-bezier(.2,.8,.2,1) both; }
+.mail-arrival-overlay.opening .mail-arrival-card {
+  transform:translateY(-8px) scale(.985); opacity:1;
+  background:linear-gradient(155deg,#fffdf8,#f3ecdf);
+  border-color:rgba(201,169,110,.58); box-shadow:0 24px 80px rgba(0,0,0,.28);
+}
+.mail-arrival-overlay.opening .mail-arrival-actions,
+.mail-arrival-overlay.opening .mail-arrival-close { opacity:0; pointer-events:none; transition:opacity .2s ease; }
+@keyframes mailEnvelopeOpen {
+  0% { transform:translateY(0) scale(1); }
+  35% { transform:translateY(-9px) scale(1.04); }
+  100% { transform:translateY(-24px) scale(1.12); }
+}
+
+/* Sender-side paper selector */
+.mail-paper-field {
+  margin:16px 17px 18px; padding:13px 12px 11px;
+  border:1px solid rgba(176,155,120,.32); border-radius:9px; min-width:0;
+}
+.mail-paper-field legend {
+  padding:0 6px; color:#9a8766; font:700 9px "DM Sans",sans-serif; letter-spacing:1.35px;
+}
+.mail-paper-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.mail-paper-option {
+  display:flex; min-width:0; flex-direction:column; align-items:center; gap:6px;
+  padding:7px 4px; border:1px solid transparent; border-radius:8px;
+  background:transparent; color:#777168; font:500 9px "DM Sans",sans-serif;
+  cursor:pointer; transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.mail-paper-option.active { border-color:#b58d53; background:rgba(201,169,110,.1); color:#17263a; }
+.mail-paper-option:active { transform:scale(.97); }
+.mail-paper-swatch {
+  display:grid; place-items:center; width:100%; max-width:72px; height:56px;
+  border:1px solid rgba(65,55,42,.12); border-radius:5px;
+  box-shadow:0 3px 8px rgba(23,38,58,.08); font:20px "Playfair Display",serif;
+}
+.mail-paper-swatch i { font-style:normal; }
+.paper-classic { background:linear-gradient(145deg,#fffdf8,#eee4d3); color:#ad8b55; }
+.paper-blush { background:linear-gradient(145deg,#fff5f5,#efd9df); color:#b66d7c; }
+.paper-lavender { background:linear-gradient(145deg,#faf7ff,#e7def1); color:#9583b2; }
+.paper-blue { background:linear-gradient(145deg,#f5faff,#dce8f2); color:#6f8da7; }
+.paper-sage { background:linear-gradient(145deg,#f7faf3,#dfe8d9); color:#829276; }
+.paper-rose { background:linear-gradient(145deg,#fff8f2,#edd8c9); color:#b77e69; }
+.mail-paper-hint { margin:9px 2px 0; color:#969087; font-size:9px; line-height:1.5; }
+
+/* Actual stationery rendered after decryption */
+.mail-letter-view { padding:14px !important; background:#f4efe6 !important; }
+.mail-letter-sheet {
+  position:relative; overflow:hidden; min-height:310px; padding:28px 21px 25px;
+  border:1px solid rgba(93,78,57,.15); border-radius:7px;
+  box-shadow:0 8px 24px rgba(30,35,42,.08);
+}
+.mail-letter-sheet::before {
+  content:""; position:absolute; inset:11px; border:1px solid rgba(130,111,83,.16);
+  border-radius:3px; pointer-events:none;
+}
+.mail-letter-sheet.paper-classic { background:linear-gradient(145deg,#fffdf8,#f5ecdd); color:#514638; }
+.mail-letter-sheet.paper-blush { background:linear-gradient(145deg,#fff8f8,#f5e3e7); color:#694b54; }
+.mail-letter-sheet.paper-lavender { background:linear-gradient(145deg,#fcfaff,#eee8f5); color:#554d66; }
+.mail-letter-sheet.paper-blue { background:linear-gradient(145deg,#fbfdff,#e6eff6); color:#40566b; }
+.mail-letter-sheet.paper-sage { background:linear-gradient(145deg,#fbfdf8,#e8eee2); color:#4b5b49; }
+.mail-letter-sheet.paper-rose { background:linear-gradient(145deg,#fffaf6,#f3e3d9); color:#6a4d43; }
+.mail-letter-decoration {
+  position:absolute; top:22px; right:24px; color:rgba(164,123,113,.42);
+  font:24px "Playfair Display",serif; pointer-events:none;
+}
+.paper-classic .mail-letter-decoration::before { content:"✦"; color:#b69a68; }
+.paper-blush .mail-letter-decoration::before { content:"♡  ♥  ♡"; color:#c17e8d; font-size:17px; }
+.paper-lavender .mail-letter-decoration::before { content:"✧  ❀"; color:#9c8ab5; font-size:17px; }
+.paper-blue .mail-letter-decoration::before { content:"✦  ◇"; color:#7894ac; font-size:17px; }
+.paper-sage .mail-letter-decoration::before { content:"❀  ✧"; color:#899b7e; font-size:17px; }
+.paper-rose .mail-letter-decoration::before { content:"♥  ✧"; color:#b77e69; font-size:17px; }
+.mail-letter-caption {
+  position:relative; margin:0 45px 24px 0; color:currentColor;
+  font:700 8px "DM Sans",sans-serif; letter-spacing:2px; opacity:.62;
+}
+.mail-letter-sheet h3 {
+  position:relative; margin:0 0 20px !important; color:currentColor !important;
+  font:400 clamp(25px,6vw,33px)/1.25 "Playfair Display",serif !important;
+}
+.mail-letter-sheet .mail-letter-body {
+  position:relative; min-height:120px; color:currentColor;
+  font:400 14px/1.95 "DM Sans",sans-serif; white-space:pre-wrap;
+}
+.mail-letter-signoff {
+  position:relative; margin:28px 0 0; text-align:right; color:currentColor;
+  font:italic 13px "Playfair Display",serif; opacity:.72;
+}
+@media (max-width:380px) {
+  .mail-paper-options { gap:5px; }
+  .mail-paper-option { font-size:8px; }
+  .mail-paper-swatch { height:49px; }
+  .mail-arrival-actions { gap:7px; }
+  .mail-arrival-open { min-width:128px; padding:0 13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mail-arrival-overlay.opening .mail-arrival-envelope { animation:none !important; }
+  .mail-arrival-open,.mail-arrival-later,.mail-arrival-close,.mail-paper-option { transition:none !important; }
+}
+
+
+/* MARVÉA JOURNAL BOOKSHELF + READER */
+.journal-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.journal-library-head h3{margin:2px 0;font-family:"Playfair Display",serif;font-size:25px;font-weight:400;color:var(--text,#202b40)}
+.journal-create-book,.journal-reader-actions button{border:1px solid rgba(164,145,111,.35);border-radius:12px;padding:11px 14px;background:#fffdf8;color:#27334a;font-size:10px;letter-spacing:1px}
+.journal-books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.journal-book-card{min-height:132px;text-align:left;border:1px solid rgba(164,145,111,.25);border-radius:16px;padding:16px;background:linear-gradient(145deg,#fffdf8,#f0e9dc);color:#26334a;display:flex;flex-direction:column;align-items:flex-start;gap:7px;box-shadow:0 5px 16px rgba(31,39,52,.05)}
+.journal-book-icon{font-size:27px;color:#a58c65}.journal-book-card strong{font:400 17px "Playfair Display",serif}.journal-book-card small{font-size:10px;color:#938a7c}.journal-library-empty{grid-column:1/-1;color:#999184;font-size:12px;padding:12px}
+.journal-loose-pages>h3{font:400 19px "Playfair Display",serif;color:#29354a}.journal-entry-card{margin:10px 0}
+.journal-reader-overlay{position:fixed;inset:0;z-index:1500;background:rgba(25,31,42,.62);display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}.journal-reader-overlay.open{display:flex}
+.journal-reader-panel{width:min(680px,100%);max-height:92vh;overflow:auto;background:#f7f2e8;border:1px solid rgba(255,255,255,.65);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.journal-reader-panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e2d9ca;padding-bottom:14px;margin-bottom:16px}.journal-reader-panel>header p{font-size:9px;letter-spacing:2px;color:#9a8c76;margin:0}.journal-reader-panel>header h2{font:400 27px "Playfair Display",serif;color:#243149;margin:4px 0}.journal-reader-panel>header button{width:40px;height:40px;border-radius:50%;border:1px solid #ded5c7;background:#fffdf8;color:#243149;font-size:22px}
+.journal-reader-page{background:linear-gradient(145deg,#fffdf8,#f2eadd);border:1px solid #e3d9c9;border-radius:9px;padding:25px 22px;margin:12px 0;box-shadow:0 6px 18px rgba(42,44,48,.05);white-space:normal}.journal-reader-page small{font-size:9px;letter-spacing:1.5px;color:#a18e70}.journal-reader-page h3{font:400 25px "Playfair Display",serif;color:#514638;margin:17px 0}.journal-reader-page p{font:14px/1.9 "DM Sans",sans-serif;color:#514d47;white-space:pre-wrap;overflow-wrap:anywhere}.journal-reader-panel>footer{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;padding-top:12px}.journal-reader-panel>footer button{border:1px solid #d8cdbb;border-radius:10px;padding:12px 14px;background:#fffdf8;color:#27334a;font-size:10px;letter-spacing:1px}
+.journal-book-select{width:100%;padding:13px;border:1px solid #ded5c7;border-radius:10px;background:#fffdf8;color:#27334a}
+.mail-letter-caption,.mail-letter-signoff{display:none!important}
+@media(max-width:420px){.journal-library-head{align-items:flex-start}.journal-create-book{padding:10px;font-size:9px}.journal-reader-panel{padding:14px}.journal-reader-page{padding:20px 16px}}
+
+/* MARVÉA custom input and journal destination dialogs */
+.marvea-dialog-input {
+  display:block;width:100%;min-height:48px;margin-top:16px;padding:12px 13px;
+  border:1px solid #c9b88f;border-radius:5px;background:#fffdf8;color:#17263a;
+  font:14px "DM Sans",sans-serif;outline:none;
+}
+.marvea-dialog-input:focus { border-color:#9b7848;box-shadow:0 0 0 3px rgba(201,169,110,.18); }
+
+/* A newly received letter opens as its own reading experience, not the Inbox. */
+.mail-direct-overlay {
+  position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(8,16,27,.78);backdrop-filter:blur(9px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease;
+}
+.mail-direct-overlay.open { opacity:1;visibility:visible;pointer-events:auto; }
+.mail-direct-panel {
+  width:min(100%,560px);max-height:min(88dvh,900px);overflow:auto;padding:18px;
+  border:1px solid rgba(201,169,110,.65);border-radius:13px;background:#f7f2e9;
+  box-shadow:0 24px 80px rgba(0,0,0,.42);transform:translateY(22px) scale(.97);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.mail-direct-overlay.open .mail-direct-panel { transform:translateY(0) scale(1); }
+.mail-direct-header { display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;color:#9b8056;font-size:9px;letter-spacing:2px; }
+.mail-direct-header button { width:34px;height:34px;border:1px solid #d8cbb4;border-radius:50%;background:#fffdf8;color:#17263a;font-size:22px; }
+.mail-direct-content .mail-letter-view { margin:0;padding:0;border:0;background:transparent;box-shadow:none; }
+.mail-direct-content .mail-letter-sheet { min-height:260px; }
+.mail-direct-content .mail-draft-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px; }
+.mail-direct-content .mail-draft-actions button { min-height:42px;padding:9px 7px;font-size:9px;letter-spacing:.8px; }
+.mail-direct-content .mail-letter-body { white-space:pre-wrap; }
+.journal-reader-page .mail-letter-sheet { margin-top:12px; }
+@media(max-width:420px) {
+  .mail-direct-panel { padding:13px; }
+  .mail-direct-content .mail-draft-actions { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) { .mail-direct-overlay,.mail-direct-panel { transition:none!important; } }
+
+
+/* MARVÉA JOURNAL — clear tabs, responsive shelf and readable pages */
+.journal-view-switch{display:flex;gap:8px;margin:20px 0 16px}
+.journal-view-btn{flex:1;min-width:0;min-height:42px;padding:10px 8px;border:1px solid var(--border);background:var(--white);color:var(--navy);font-size:9px;letter-spacing:1px;border-radius:8px}
+.journal-view-btn.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+#sharedJournalList[hidden],#journalList[hidden]{display:none!important}
+.shared-journal-card{overflow:hidden}.shared-journal-card p{overflow-wrap:anywhere}
+.journal-reader-overlay{z-index:1500}.journal-reader-panel{width:min(680px,100%);max-height:min(90dvh,900px);overscroll-behavior:contain}
+.journal-reader-page,.journal-reader-page p{overflow-wrap:anywhere}
+@media(max-width:380px){.journal-view-btn{font-size:8px;letter-spacing:.55px;padding-inline:5px}.journal-books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.journal-book-card{min-height:118px;padding:12px}.journal-book-card strong{font-size:15px;overflow-wrap:anywhere}}
+
+/* MARVÉA MAIL — rebuild envelope folds so the paper sits inside the envelope */
+.mail-arrival-envelope{isolation:isolate;overflow:visible;width:148px;height:98px;border:0;border-radius:7px;background:linear-gradient(145deg,#263b54,#101b2b);box-shadow:0 13px 24px rgba(16,27,43,.24),inset 0 1px 0 rgba(255,255,255,.18);perspective:700px;transform-style:preserve-3d}
+.mail-arrival-envelope::before,.mail-arrival-envelope::after{content:"";position:absolute;inset:0;width:auto;height:auto;bottom:auto;background:linear-gradient(145deg,#40566e,#1a2c42);pointer-events:none}
+.mail-arrival-envelope::before{z-index:3;clip-path:polygon(0 0,50% 58%,0 100%);border-radius:0 0 0 7px}
+.mail-arrival-envelope::after{z-index:3;clip-path:polygon(100% 0,50% 58%,100% 100%);border-radius:0 0 7px 0}
+.mail-arrival-back{z-index:1;clip-path:none;border-radius:7px;background:linear-gradient(145deg,#344b65,#17283e)}
+.mail-arrival-paper{z-index:2;left:17px;right:17px;top:7px;height:76px;border:1px solid rgba(173,151,116,.32);background:linear-gradient(155deg,#fffefa,#f1e7d6)}
+.mail-arrival-back::after{content:"";position:absolute;inset:0;z-index:4;clip-path:polygon(0 100%,50% 48%,100% 100%);background:linear-gradient(145deg,#30465f,#17283e);border-radius:0 0 7px 7px;pointer-events:none}
+.mail-arrival-flap{z-index:5;left:0;top:0;width:100%;height:58px;border:0;background:linear-gradient(160deg,#f4e5c9,#c9ad7e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12));backface-visibility:visible}
+.mail-arrival-seal{z-index:6;top:37px;width:27px;height:27px;border:1px solid #f0dfbd;background:radial-gradient(circle at 35% 25%,#dfc58f,#9e7440);box-shadow:0 2px 7px rgba(0,0,0,.25)}
+.mail-arrival-overlay.opening .mail-arrival-paper{transform:translateY(-43px)}
+.mail-arrival-overlay.opening .mail-arrival-flap{transform:rotateX(180deg)}
+.mail-arrival-overlay.opening .mail-arrival-envelope{animation:mailEnvelopeOpen .72s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){.mail-arrival-envelope,.mail-arrival-paper,.mail-arrival-flap,.mail-arrival-seal{animation:none!important;transition:none!important}}
+
+
+/* MARVÉA — transparent incoming envelope notification */
+.mail-arrival-overlay {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.mail-arrival-card {
+  width: min(100%, 350px) !important;
+  padding: 12px 10px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.mail-arrival-kicker { display: none !important; }
+.mail-arrival-card h2 {
+  margin-top: 4px !important;
+  color: #fffdf7 !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+.mail-arrival-sender {
+  color: #f0dfbd !important;
+  text-shadow: 0 1px 7px rgba(0,0,0,.7);
+}
+.mail-arrival-close {
+  border-color: rgba(255,255,255,.65) !important;
+  background: rgba(15,27,43,.45) !important;
+  color: #fffdf7 !important;
+}
+.mail-arrival-envelope {
+  margin-bottom: 20px !important;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,.28));
+}
+.mail-arrival-actions { margin-top: 14px; }
+.mail-arrival-later {
+  background: rgba(15,27,43,.38) !important;
+  color: #fffdf7 !important;
+  border-color: rgba(255,255,255,.65) !important;
+}
+.mail-arrival-overlay.opening .mail-arrival-card {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+
+/* MARVÉA JOURNAL — header actions stay visible above the pages */
+.journal-reader-panel>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.journal-reader-heading{flex:1 1 145px;min-width:0}
+.journal-reader-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 1 auto;flex-wrap:wrap}
+.journal-reader-header-actions button{border:1px solid #d8cdbb;border-radius:9px;padding:10px 11px;background:#fffdf8;color:#27334a;font-size:9px;letter-spacing:.7px;white-space:nowrap}
+.journal-reader-panel>header .journal-reader-close{flex:0 0 36px;width:36px;height:36px}
+.journal-reader-panel>footer{display:none!important}
+@media(max-width:480px){.journal-reader-header-actions{order:3;flex:1 0 100%;justify-content:flex-start}.journal-reader-header-actions button{flex:1}.journal-reader-panel>header{align-items:flex-start}}
+
+/* Shared journal arrival marker */
+.journal-view-btn[data-new-shared="true"]{position:relative;border-color:#b58d53;box-shadow:0 0 0 2px rgba(181,141,83,.13)}
+.journal-view-btn[data-new-shared="true"]::after{content:"NEW";display:inline-block;margin-left:5px;padding:3px 5px;border-radius:9px;background:#b58d53;color:#fff;font-size:7px;letter-spacing:.7px;vertical-align:middle}
+
+/* MARVÉA MAIL — restore the full-screen soft blur and a readable notification card */
+.mail-arrival-overlay{z-index:2000!important;background:rgba(8,16,27,.76)!important;-webkit-backdrop-filter:blur(12px) saturate(.82)!important;backdrop-filter:blur(12px) saturate(.82)!important}
+.mail-arrival-card{width:min(100%,360px)!important;padding:30px 24px 25px!important;border:1px solid rgba(201,169,110,.62)!important;border-radius:20px!important;background:linear-gradient(155deg,#fffdf8,#f1e8d9)!important;box-shadow:0 28px 90px rgba(0,0,0,.42)!important;text-align:center!important;transform:translateY(12px) scale(.97);opacity:0;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease!important}
+.mail-arrival-overlay.show .mail-arrival-card{transform:translateY(0) scale(1);opacity:1}
+.mail-arrival-card h2{color:#17263a!important;text-shadow:none!important}
+.mail-arrival-sender{color:#8f7957!important;text-shadow:none!important}
+.mail-arrival-kicker{display:block!important}
+.mail-arrival-open{min-height:46px;min-width:156px;padding:0 22px;border:1px solid #b58d53!important;border-radius:7px!important;background:#17263a!important;color:#fff4df!important;font-weight:700!important;box-shadow:0 5px 14px rgba(23,38,58,.2);letter-spacing:1.5px}
+.mail-arrival-later{min-height:46px;padding:0 18px;border:1px solid #c9b58f!important;border-radius:7px!important;background:#fffdf8!important;color:#27334a!important}
+.mail-arrival-overlay.opening .mail-arrival-card{transform:translateY(-4px) scale(1)!important;opacity:1!important;background:linear-gradient(155deg,#fffdf8,#f1e8d9)!important;border-color:rgba(201,169,110,.62)!important;box-shadow:0 28px 90px rgba(0,0,0,.42)!important}
+.mail-arrival-overlay.opening .mail-arrival-kicker,.mail-arrival-overlay.opening .mail-arrival-card h2,.mail-arrival-overlay.opening .mail-arrival-sender{opacity:1!important}
+.mail-arrival-overlay.opening .mail-arrival-envelope{animation:mailEnvelopeOpen .72s cubic-bezier(.22,.72,.25,1) both}
+.mail-arrival-overlay.opening .mail-arrival-paper{transform:translateY(-42px)!important;transition:transform .68s cubic-bezier(.2,.75,.25,1)!important}
+.mail-arrival-overlay.opening .mail-arrival-flap{transform:rotateX(180deg)!important;transition:transform .62s cubic-bezier(.2,.75,.25,1)!important}
+.mail-arrival-overlay.opening .mail-arrival-seal{opacity:0!important;transform:translate(-50%,-7px) scale(.82)!important;transition:opacity .22s ease,transform .32s ease!important}
+@keyframes mailEnvelopeOpen{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-5px) scale(1.025)}100%{transform:translateY(-2px) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mail-arrival-envelope,.mail-arrival-paper,.mail-arrival-flap,.mail-arrival-seal,.mail-arrival-card{animation:none!important;transition:none!important}}
+
+/* MARVÉA JOURNAL — refined bookshelf, compact reader controls and private shared-book previews */
+.journal-book-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.journal-book-open{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:0;border:0;background:transparent;color:#26334a;text-align:left;min-width:0}
+.journal-book-open strong{font:400 17px "Playfair Display",serif;overflow-wrap:anywhere}
+.journal-book-delete{align-self:flex-start;border:1px solid rgba(173,98,98,.3);border-radius:7px;padding:6px 9px;background:transparent;color:#9b5d5d;font:600 8px "DM Sans",sans-serif;letter-spacing:1px}
+.journal-reader-panel>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:start!important;gap:8px!important}
+.journal-reader-heading{grid-column:1;grid-row:1;min-width:0}
+.journal-reader-panel>header .journal-reader-close{grid-column:2;grid-row:1;width:34px;height:34px;flex:0 0 34px}
+.journal-reader-header-actions{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;gap:7px;flex-wrap:wrap;margin-top:2px}
+.journal-reader-header-actions button{flex:0 0 auto!important;min-height:32px;padding:7px 11px!important;border-radius:7px!important;font-size:8px!important;letter-spacing:.8px!important;background:#fffdf8!important;color:#27334a!important}
+.shared-journal-collapsed{padding:18px}
+.shared-journal-collapsed h3{margin:5px 0 7px}
+.shared-journal-hint{font-size:11px!important;color:#928a7d!important}
+
+/* MARVÉA MAIL — keep the inbox visible and remove letters in-place */
+.mail-letter-card{display:flex;align-items:stretch;gap:8px;cursor:default}
+.mail-letter-open{display:block;flex:1;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.mail-list-delete{align-self:center;flex:0 0 auto;border:1px solid rgba(173,98,98,.35);border-radius:7px;padding:8px 9px;background:transparent;color:#9b5d5d;font:600 8px "DM Sans",sans-serif;letter-spacing:.8px}
+.mail-list-delete:disabled{opacity:.5}
+
+/* MARVÉA MAIL — paper rises out while the envelope remains behind it */
+.mail-arrival-envelope{overflow:visible!important;isolation:isolate!important}
+.mail-arrival-paper{z-index:2;transform:translateY(0);transition:transform .9s cubic-bezier(.18,.78,.22,1),z-index 0s linear .25s!important}
+.mail-arrival-overlay.opening .mail-arrival-paper{z-index:7!important;transform:translateY(-76px)!important;transition:transform .95s cubic-bezier(.16,.78,.22,1),z-index 0s!important}
+.mail-arrival-overlay.opening .mail-arrival-envelope{animation:none!important;transform:none!important}
+.mail-arrival-overlay.opening .mail-arrival-flap{z-index:5;transform:rotateX(-165deg)!important;transform-origin:50% 0!important;transition:transform .7s cubic-bezier(.2,.72,.2,1)!important}
+.mail-arrival-overlay.opening .mail-arrival-seal{opacity:0!important;transform:translate(-50%,-8px) scale(.7)!important}
+.mail-arrival-overlay.opening .mail-arrival-back{z-index:1!important}
+.mail-arrival-overlay.opening .mail-arrival-envelope::before,.mail-arrival-overlay.opening .mail-arrival-envelope::after{z-index:3!important}
+@media(max-width:480px){.journal-reader-header-actions{order:initial!important;flex:initial!important}.journal-reader-header-actions button{flex:0 0 auto!important}.journal-book-card{min-height:120px}}
+
+/* MARVÉA 2026-12 — tactile, page-by-page reading and arrival scenes */
+.mail-arrival-envelope{
+  appearance:none!important;-webkit-appearance:none!important;display:block!important;position:relative!important;
+  margin:18px auto 22px!important;padding:0!important;cursor:pointer!important;touch-action:manipulation;
+  border:0!important;outline:0;background:linear-gradient(145deg,#263b54,#101b2b)!important;
+}
+.mail-arrival-envelope::before,.mail-arrival-envelope::after{display:none!important;content:none!important}
+.mail-arrival-envelope:focus-visible{outline:2px solid #b99761!important;outline-offset:7px}
+.mail-arrival-envelope .mail-arrival-paper,.mail-arrival-envelope .mail-arrival-back,
+.mail-arrival-envelope .mail-arrival-flap,.mail-arrival-envelope .mail-arrival-seal{position:absolute;display:block}
+.mail-arrival-overlay.opening .mail-arrival-paper{transform:translateY(-82px) scale(1.04)!important;z-index:8!important;transition:transform 1.05s cubic-bezier(.16,.78,.18,1)!important}
+.mail-arrival-overlay.opening .mail-arrival-flap{transform:rotateX(-175deg)!important;transition:transform .78s cubic-bezier(.2,.72,.2,1)!important}
+.mail-arrival-overlay.opening .mail-arrival-seal{opacity:0!important;transition:opacity .22s ease!important}
+.mail-arrival-overlay.revealing{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .5s ease,visibility .5s ease!important}
+.mail-direct-overlay{z-index:1100}
+.mail-direct-overlay.open .mail-direct-panel{animation:mailReaderReveal .58s cubic-bezier(.18,.78,.2,1) both}
+@keyframes mailReaderReveal{0%{transform:translateY(26px) scale(.965);opacity:.72}100%{transform:translateY(0) scale(1);opacity:1}}
+.mail-page-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 16px;padding:8px 2px;color:#98876a;font-size:10px;letter-spacing:1px}
+.mail-page-nav button,.journal-reader-pagination button{min-height:36px;padding:8px 12px;border:1px solid #d8cbb4;border-radius:7px;background:#fffdf8;color:#27334a;font:600 9px "DM Sans",sans-serif;letter-spacing:.8px}
+.mail-page-nav button:disabled,.journal-reader-pagination button:disabled{opacity:.35;cursor:default}
+.mail-page-indicator{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mail-letter-sheet .mail-letter-body{min-height:170px;white-space:pre-wrap;overflow-wrap:anywhere}
+.journal-reader-pagination{display:flex!important;align-items:center;justify-content:space-between!important;gap:10px;padding-top:14px!important;color:#98876a;font-size:10px;letter-spacing:1px}
+.journal-page-turn{animation:journalPageReveal .32s ease both}
+@keyframes journalPageReveal{from{opacity:.45;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.journal-reader-panel>footer{display:flex!important}
+
+/* A shared journal arrives as a closed keepsake book, not a text toast. */
+.journal-arrival-overlay{position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,16,27,.76);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
+.journal-arrival-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
+.journal-arrival-card{position:relative;width:min(100%,360px);padding:30px 24px 24px;border:1px solid rgba(201,169,110,.62);border-radius:20px;background:linear-gradient(155deg,#fffdf8,#f1e8d9);box-shadow:0 28px 90px rgba(0,0,0,.42);text-align:center;color:#17263a}
+.journal-arrival-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #d8cbb4;border-radius:50%;background:#fffdf8;color:#17263a;font-size:20px}
+.journal-arrival-kicker{margin:0 0 18px;color:#a58b60;font-size:9px;letter-spacing:3px}
+.journal-arrival-book{position:relative;display:block;width:158px;height:190px;margin:0 auto 22px;padding:0;border:0;background:transparent;perspective:900px;cursor:pointer}
+.journal-arrival-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;border:1px solid #b89a69;border-radius:5px 12px 12px 5px;background:linear-gradient(110deg,#0d1b2d,#203b58 65%,#12253b);box-shadow:8px 12px 22px rgba(15,27,43,.25),inset 5px 0 0 rgba(255,255,255,.08);color:#e8d2a5;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.72,.2,1)}
+.journal-arrival-cover span{font:500 13px "Playfair Display",serif;letter-spacing:3px}.journal-arrival-cover i{font-style:normal;font-size:30px}.journal-arrival-cover small{font-size:7px;letter-spacing:1.7px}
+.journal-arrival-pages{position:absolute;top:5px;right:0;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:3px 8px 8px 3px;background:repeating-linear-gradient(0deg,#eee5d4 0 2px,#fffaf0 2px 4px);box-shadow:3px 4px 8px rgba(0,0,0,.15)}
+.journal-arrival-overlay.opening .journal-arrival-cover{transform:rotateY(-125deg)}
+.journal-arrival-overlay.opening .journal-arrival-pages{animation:journalBookPages .9s ease both}
+@keyframes journalBookPages{0%{transform:translateX(0)}55%{transform:translateX(7px)}100%{transform:translateX(0)}}
+.journal-arrival-card h2{margin:0 0 8px;font:400 27px "Playfair Display",serif}.journal-arrival-card>p:not(.journal-arrival-kicker){margin:0 0 18px;color:#8f7957;font-size:10px;letter-spacing:1.4px}
+.journal-arrival-later{min-height:42px;padding:0 22px;border:1px solid #c9b58f;border-radius:7px;background:#fffdf8;color:#27334a;font-size:9px;letter-spacing:1.4px}
+@media(prefers-reduced-motion:reduce){.mail-arrival-overlay,.mail-arrival-paper,.mail-arrival-flap,.mail-direct-panel,.journal-arrival-overlay,.journal-arrival-cover,.journal-arrival-pages,.journal-page-turn{animation:none!important;transition:none!important}}
+
+
+/* MARVÉA reader refinement: keep the close control pinned while pages scroll. */
+.journal-reader-panel{position:relative;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;max-height:min(90dvh,900px);scroll-padding-top:76px}
+.journal-reader-panel>header{position:sticky!important;top:-20px!important;z-index:20!important;flex:0 0 auto;margin:-20px -20px 16px!important;padding:18px 20px 13px!important;background:linear-gradient(155deg,#f7f2e8 0%,#f7f2e8 88%,rgba(247,242,232,.96) 100%)!important;border-bottom:1px solid #e2d9ca!important;box-shadow:0 7px 12px rgba(39,43,52,.035)}
+.journal-reader-heading{min-width:0}.journal-reader-heading h2{overflow-wrap:anywhere;line-height:1.18}
+.journal-reader-panel>header .journal-reader-close{position:sticky!important;top:0!important;z-index:22!important;align-self:start!important;justify-self:end!important;flex:0 0 40px!important;width:40px!important;height:40px!important;box-shadow:0 2px 9px rgba(28,35,48,.08)}
+.journal-reader-header-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;width:100%!important;min-width:0!important;justify-content:flex-start!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:4px 0 0!important}
+.journal-reader-header-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;min-width:112px!important;min-height:38px!important;max-width:100%!important;padding:9px 13px!important;white-space:normal!important;line-height:1.25!important;text-align:center!important;font-size:9px!important;letter-spacing:.75px!important;border-radius:8px!important}
+#journalReaderPages{flex:0 0 auto;min-width:0}.journal-reader-pagination{position:sticky;bottom:-14px;z-index:10;background:linear-gradient(0deg,#f7f2e8 78%,rgba(247,242,232,0));padding:16px 0 2px!important;margin-top:10px}
+.shared-journal-collapsed{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.shared-journal-collapsed:active{transform:scale(.995)}.shared-journal-collapsed:focus-visible{outline:2px solid #b99761;outline-offset:3px}.shared-journal-collapsed .card-actions{position:relative;z-index:2}.shared-journal-collapsed .card-actions button{min-height:34px;padding:7px 12px}
+.mail-arrival-actions,.journal-arrival-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.mail-arrival-open,.journal-arrival-open{min-height:46px;min-width:150px;padding:0 20px;border:1px solid #b58d53!important;border-radius:7px!important;background:#17263a!important;color:#fff4df!important;font-size:9px!important;font-weight:700;letter-spacing:1.5px;box-shadow:0 5px 14px rgba(23,38,58,.2)}
+.mail-arrival-later,.journal-arrival-later{min-height:46px;padding:0 18px}.mail-arrival-overlay.opening .mail-arrival-open,.mail-arrival-overlay.opening .mail-arrival-later{opacity:0;pointer-events:none;transition:opacity .2s ease}.journal-arrival-overlay.opening .journal-arrival-actions{opacity:0;transition:opacity .2s ease}.journal-arrival-actions{margin-top:16px}
+@media(max-width:480px){.journal-reader-panel{padding:14px!important}.journal-reader-panel>header{top:-14px!important;margin:-14px -14px 14px!important;padding:14px 14px 12px!important}.journal-reader-header-actions{gap:7px!important}.journal-reader-header-actions button{min-width:0!important;min-height:36px!important;padding:8px 10px!important;font-size:8px!important}.journal-arrival-actions,.mail-arrival-actions{gap:8px}.mail-arrival-open,.journal-arrival-open{min-width:132px;padding:0 14px}}
+
+
+/* MARVÉA — reveal the real reader, not an empty decorative sheet. */
+.journal-reader-overlay.open .journal-reader-panel{
+  animation:marveaJournalContentPop .58s cubic-bezier(.16,.82,.22,1) both;
+  transform-origin:50% 58%;
+}
+@keyframes marveaJournalContentPop{
+  0%{opacity:0;transform:translateY(24px) scale(.88);filter:blur(5px)}
+  62%{opacity:1;transform:translateY(-3px) scale(1.015);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.mail-direct-overlay.open .mail-direct-panel{
+  animation:marveaLetterContentPop .58s cubic-bezier(.16,.82,.22,1) both;
+  transform-origin:50% 58%;
+}
+@keyframes marveaLetterContentPop{
+  0%{opacity:0;transform:translateY(24px) scale(.88);filter:blur(5px)}
+  62%{opacity:1;transform:translateY(-3px) scale(1.015);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+/* Do not animate the blank placeholder page inside the envelope/book. */
+.mail-arrival-overlay.opening .mail-arrival-paper{opacity:0!important;transform:translateY(0) scale(.96)!important;transition:opacity .18s ease,transform .18s ease!important}
+.journal-arrival-overlay.opening .journal-arrival-pages{opacity:0!important;transform:none!important;animation:none!important}
+.journal-arrival-overlay.opening .journal-arrival-cover{transform:scale(1.07) rotateY(-12deg)!important;opacity:0!important;transition:transform .28s ease,opacity .22s ease!important}
+@media(prefers-reduced-motion:reduce){
+  .journal-reader-overlay.open .journal-reader-panel,.mail-direct-overlay.open .mail-direct-panel{animation:none!important}
+}
+
+
+/* MARVÉA — object-to-content transitions: notebook opens, then the real reader takes over. */
+.shared-journal-collapsed,.shared-keepsake-collapsed{cursor:pointer;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.shared-journal-collapsed:active,.shared-keepsake-collapsed:active{transform:scale(.992)}
+.shared-journal-collapsed:focus-visible,.shared-keepsake-collapsed:focus-visible{outline:2px solid #b99761;outline-offset:3px}
+.shared-journal-collapsed .card-actions,.shared-keepsake-collapsed .card-actions{position:relative;z-index:3;display:flex;justify-content:flex-end}
+.shared-journal-collapsed .card-actions button{min-width:84px}
+.shared-keepsake-hint{color:#8c8981!important;font-size:13px}
+
+.marvea-object-reveal{position:fixed;inset:0;z-index:2050;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(12,20,32,.10);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:1;transition:opacity .2s ease}
+.marvea-object-reveal.is-leaving{opacity:0}
+.marvea-reveal-book{position:relative;width:174px;height:218px;perspective:1000px;filter:drop-shadow(0 18px 25px rgba(10,20,34,.25));animation:marveaBookLift .56s cubic-bezier(.18,.82,.2,1) both}
+.marvea-reveal-book-pages{position:absolute;inset:5px 3px 5px 12px;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,#d9cdb8 0 4%,#fffaf0 5% 95%,#e8dece 96%);box-shadow:inset 0 0 0 1px rgba(126,103,69,.16)}
+.marvea-reveal-book-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border:1px solid #b89a69;border-radius:5px 12px 12px 5px;background:linear-gradient(110deg,#0d1b2d,#203b58 68%,#12253b);color:#e8d2a5;transform-origin:left center;box-shadow:inset 5px 0 0 rgba(255,255,255,.08);animation:marveaBookCoverOpen .54s cubic-bezier(.2,.78,.2,1) .06s both}
+.marvea-reveal-book-cover span{font:500 14px "Playfair Display",serif;letter-spacing:3px}.marvea-reveal-book-cover i{font-style:normal;font-size:30px}
+.marvea-object-reveal.is-opening .marvea-reveal-book{animation:marveaBookLift .56s cubic-bezier(.18,.82,.2,1) both}
+@keyframes marveaBookLift{0%{opacity:0;transform:translateY(22px) scale(.72)}55%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes marveaBookCoverOpen{0%{transform:rotateY(0)}65%{transform:rotateY(-112deg)}100%{transform:rotateY(-128deg)}}
+
+.marvea-reveal-envelope{position:relative;width:174px;height:112px;filter:drop-shadow(0 16px 22px rgba(10,20,34,.25));animation:marveaEnvelopeLift .52s cubic-bezier(.18,.82,.2,1) both}
+.marvea-reveal-envelope-back{position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#304963,#14263d);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.marvea-reveal-envelope-paper{position:absolute;z-index:1;left:15px;right:15px;top:13px;height:82px;border-radius:3px;background:linear-gradient(#fffdf8,#f2eadc);box-shadow:0 2px 8px rgba(0,0,0,.12);transform-origin:50% 100%;animation:marveaLetterRise .54s cubic-bezier(.16,.82,.2,1) .08s both}
+.marvea-reveal-envelope-flap{position:absolute;z-index:3;left:0;top:0;width:0;height:0;border-left:87px solid transparent;border-right:87px solid transparent;border-top:70px solid #e6d2ad;transform-origin:50% 0;animation:marveaEnvelopeFlap .4s cubic-bezier(.2,.75,.2,1) both}
+.marvea-reveal-envelope-seal{position:absolute;z-index:4;left:50%;top:45px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#b7955d;color:#fff4df;transform:translateX(-50%);animation:marveaSealFade .2s ease .12s both}
+@keyframes marveaEnvelopeLift{0%{opacity:0;transform:translateY(20px) scale(.72)}60%{opacity:1;transform:translateY(-3px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes marveaEnvelopeFlap{to{transform:rotateX(-175deg)}}
+@keyframes marveaLetterRise{0%{transform:translateY(0) scale(.88);opacity:.85}100%{transform:translateY(-56px) scale(1.12);opacity:1}}
+@keyframes marveaSealFade{to{opacity:0;transform:translate(-50%,-8px) scale(.7)}}
+
+.journal-reader-overlay.open .journal-reader-panel,.mail-direct-overlay.open .mail-direct-panel{transform-origin:50% 60%;animation:marveaReaderFromObject .52s cubic-bezier(.16,.82,.22,1) both!important}
+@keyframes marveaReaderFromObject{0%{opacity:0;transform:translateY(18px) scale(.84);filter:blur(3px)}68%{opacity:1;transform:translateY(-2px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.mail-arrival-overlay.opening .mail-arrival-paper{transform:translateY(-62px) scale(1.12)!important;opacity:1!important;transition:transform .48s cubic-bezier(.16,.82,.2,1),opacity .18s ease!important}
+.mail-arrival-overlay.opening .mail-arrival-flap{transform:rotateX(-175deg)!important;transition:transform .42s cubic-bezier(.2,.75,.2,1)!important}
+.mail-arrival-overlay.revealing{opacity:0!important;transition:opacity .38s ease!important}
+@media(prefers-reduced-motion:reduce){.marvea-object-reveal,.marvea-reveal-book,.marvea-reveal-book-cover,.marvea-reveal-envelope,.marvea-reveal-envelope-paper,.marvea-reveal-envelope-flap,.marvea-reveal-envelope-seal,.journal-reader-overlay.open .journal-reader-panel,.mail-direct-overlay.open .mail-direct-panel{animation:none!important;transition:none!important}}
+
+
+/* MARVÉA FINAL ARRIVAL LAYOUT — scroll only the message, keep controls fixed. */
+.mail-arrival-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  width:min(100%,360px)!important;max-height:min(82dvh,680px)!important;
+  overflow:hidden!important;padding:0!important;
+}
+.mail-arrival-close{
+  position:absolute!important;top:10px!important;right:10px!important;z-index:50!important;
+  flex:0 0 36px!important;pointer-events:auto!important;
+}
+.mail-arrival-scroll{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  padding:52px 24px 12px!important;scrollbar-width:thin;
+}
+.mail-arrival-actions{
+  position:relative!important;z-index:40!important;flex:0 0 auto!important;
+  display:flex!important;justify-content:center!important;gap:9px!important;
+  margin:0!important;padding:12px 18px 20px!important;
+  background:linear-gradient(180deg,rgba(255,253,248,.94),#fffdf8 28%)!important;
+  border-top:1px solid rgba(201,169,110,.22)!important;
+}
+.mail-arrival-overlay.opening .mail-arrival-scroll{opacity:1!important}
+.mail-arrival-overlay.opening .mail-arrival-paper{opacity:0!important;transform:none!important;transition:none!important}
+.mail-arrival-overlay.opening .mail-arrival-flap{transform:rotateX(-175deg)!important;transition:transform .32s ease!important}
+.mail-arrival-overlay.revealing{opacity:0!important;transition:opacity .18s ease!important;pointer-events:none!important}
+.mail-arrival-overlay.revealing .mail-arrival-card{opacity:0!important;transition:opacity .18s ease!important}
+.journal-arrival-overlay.opening .journal-arrival-pages{opacity:0!important;animation:none!important}
+.journal-arrival-overlay.opening .journal-arrival-cover{opacity:0!important;transform:rotateY(-95deg)!important;transition:opacity .24s ease,transform .32s ease!important}
+.marvea-object-reveal-book .marvea-reveal-book-pages{opacity:0!important}
+.marvea-object-reveal-book .marvea-reveal-book-cover{animation-duration:.38s!important}
+@media(max-width:480px){
+  .mail-arrival-card{max-height:80dvh!important}
+  .mail-arrival-scroll{padding:50px 18px 10px!important}
+  .mail-arrival-actions{padding:10px 14px 16px!important}
+}
+
+
+/* MARVÉA FIRST-RECEIVE IDENTITY VERIFICATION MUST SIT ABOVE MAIL ARRIVAL */
+.marvea-dialog-overlay{z-index:3000!important}
+
+/* MARVÉA DIRECT LETTER READER — fixed controls, scroll only the letter page. */
+.mail-direct-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  height:min(88dvh,900px)!important;
+  max-height:min(88dvh,900px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  padding:14px!important;
+}
+.mail-direct-header{
+  position:relative!important;
+  z-index:5!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0 0 12px!important;
+}
+.mail-direct-header button{
+  flex:0 0 34px!important;
+  position:relative!important;
+  z-index:6!important;
+  touch-action:manipulation;
+}
+.mail-direct-content{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.mail-direct-content .mail-letter-view{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.mail-direct-content .mail-draft-meta{
+  flex:0 0 auto!important;
+  padding:0 0 10px!important;
+}
+.mail-direct-content .mail-letter-sheet{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:thin;
+}
+.mail-direct-content .mail-page-nav{
+  position:relative!important;
+  z-index:3!important;
+  flex:0 0 auto!important;
+  margin:8px 0 6px!important;
+  padding:6px 0!important;
+}
+.mail-direct-content .mail-draft-actions{
+  position:relative!important;
+  z-index:3!important;
+  flex:0 0 auto!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:6px 0 0!important;
+}
+.mail-direct-content .mail-draft-actions button{
+  min-height:38px!important;
+  padding:7px 5px!important;
+}
+.mail-direct-overlay.open .mail-direct-panel{
+  animation:marveaDirectReaderQuick .26s cubic-bezier(.2,.8,.2,1) both!important;
+  transform-origin:50% 55%!important;
+}
+@keyframes marveaDirectReaderQuick{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:420px){
+  .mail-direct-panel{padding:12px!important}
+  .mail-direct-content .mail-draft-actions{grid-template-columns:1fr 1fr!important}
+  .mail-direct-content .mail-draft-actions button{font-size:8px!important;letter-spacing:.45px!important}
+}
+
+
+/* Optional secret bouquet gift — isolated from the daily bouquet claim */
+.mail-compose-head { position:relative; }
+.mail-compose-head-actions { display:flex; align-items:center; gap:9px; }
+.mail-secret-toggle { width:38px; height:38px; border-radius:50%; border:1px solid rgba(176,155,120,.35); background:#fffaf1; color:#aa8b57; font-size:21px; cursor:pointer; box-shadow:0 3px 12px rgba(23,38,58,.08); }
+.mail-secret-toggle.active { background:#17263a; color:#e7c98e; border-color:#c4a36c; box-shadow:0 0 0 3px rgba(196,163,108,.16); }
+.mail-secret-gift-overlay { position:relative; z-index:8; display:grid; place-items:center; margin:18px 0; padding:22px 12px; border:1px solid rgba(184,155,104,.65); border-radius:16px; background:rgba(23,31,43,.82); }
+.mail-secret-gift-card { width:min(100%,430px); box-sizing:border-box; padding:24px 18px 20px; text-align:center; border:1px solid #c5a66d; border-radius:22px; background:linear-gradient(145deg,#fffaf1,#f2e7d5); box-shadow:0 18px 45px rgba(0,0,0,.2); }
+.mail-secret-gift-card .mail-eyebrow { color:#a78b59; font-size:10px; letter-spacing:2px; }
+.mail-secret-gift-art svg { display:block; width:100%; max-height:245px; margin:4px auto 0; }
+.mail-secret-gift-card h3 { margin:4px 0 8px; color:#17263a; font:32px/1.15 Georgia,serif; }
+.mail-secret-gift-from { color:#827a70; font-size:12px; margin:0 0 20px; }
+.mail-secret-gift-card button { display:block; width:100%; min-height:48px; margin-top:10px; border-radius:10px; letter-spacing:1.4px; font-size:10px; }
+.mail-secret-gift-accept { border:1px solid #c5a66d; background:#17263a; color:#e7c98e; }
+.mail-secret-gift-later { border:1px solid rgba(150,130,100,.35); background:transparent; color:#827a70; }
+.secret-blooms-section { margin-top:42px; }
+.secret-blooms-section h2 { margin:8px 0; color:#17263a; font:36px Georgia,serif; }
+.secret-blooms-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
+.secret-bloom-card { min-width:0; padding:14px 10px; text-align:center; border:1px solid rgba(176,155,120,.35); border-radius:14px; background:linear-gradient(145deg,#fffaf2,#f2e9db); }
+.secret-bloom-art svg { display:block; width:100%; height:auto; }
+.secret-bloom-card h3 { margin:4px 0 7px; color:#17263a; font:24px Georgia,serif; }
+.secret-bloom-card p,.secret-bloom-card time { display:block; margin:4px 0; color:#8b8378; font-size:10px; letter-spacing:1px; }
+@media(min-width:700px){.secret-blooms-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* Secret bouquet: visible but discreet toggle and compact wrapper palette */
+.mail-secret-toggle { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(176,155,120,.5); background:#fffaf1; color:#aa8b57; font-size:23px; cursor:pointer; box-shadow:0 3px 12px rgba(23,38,58,.10); opacity:1; visibility:visible; }
+.mail-secret-toggle::after { content:""; position:absolute; }
+.mail-secret-toggle.active { background:#17263a; color:#e7c98e; border-color:#c4a36c; box-shadow:0 0 0 3px rgba(196,163,108,.16); }
+.mail-secret-wrapper-field { margin:14px 0; padding:14px 12px 10px; border:1px solid rgba(176,155,120,.35); border-radius:14px; }
+.mail-secret-wrapper-field[hidden] { display:none !important; }
+.mail-secret-wrapper-field legend { padding:0 8px; color:#9b8b69; font-size:10px; letter-spacing:1.7px; }
+.mail-secret-wrapper-options { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.mail-wrapper-option { min-width:0; padding:5px 2px; border:1px solid transparent; border-radius:10px; background:transparent; color:#777064; display:grid; justify-items:center; gap:5px; cursor:pointer; }
+.mail-wrapper-option span { width:34px; height:34px; border-radius:10px; background:var(--wrapper-swatch); border:1px solid rgba(80,65,45,.18); box-shadow:inset 0 1px 2px rgba(255,255,255,.65); }
+.mail-wrapper-option small { font-size:9px; }
+.mail-wrapper-option.active { border-color:#b99a6b; background:rgba(185,154,107,.10); color:#17263a; }
+.mail-wrapper-option.active span { outline:2px solid #b99a6b; outline-offset:2px; }
+@media(max-width:420px){ .mail-secret-wrapper-options{gap:3px}.mail-wrapper-option span{width:30px;height:30px}.mail-wrapper-option small{font-size:8px} }
+
+/* Little Gifts — polished dimensional 3D bouquet artwork */
+.secret-bouquet-3d {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1.08 / 1;
+  margin: 0 auto;
+  isolation: isolate;
+  filter: drop-shadow(0 13px 13px rgba(67, 52, 37, .13));
+}
+.secret-bouquet-3d-flowers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.secret-bouquet-3d-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mail-secret-gift-art .secret-bouquet-3d { width: min(100%, 390px); margin: -2px auto 8px; }
+.mail-secret-gift-art { min-height: 210px; }
+.secret-bloom-art .secret-bouquet-3d { width: 100%; margin: 0 auto; }
+.secret-bloom-art { overflow: visible; }
+@media (max-width: 380px) {
+  .mail-secret-gift-art .secret-bouquet-3d { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .secret-bouquet-3d-flowers { animation: secretBouquetFloat 5.5s ease-in-out infinite; transform-origin: 50% 70%; }
+  @keyframes secretBouquetFloat { 0%,100% { transform: translateY(0) rotate(-.35deg); } 50% { transform: translateY(-4px) rotate(.35deg); } }
+}
+.mail-secret-gift-art .secret-bouquet-3d-wrap { max-height: none; }
+.mail-secret-gift-art .secret-bouquet-3d-flowers { max-height: none; }
+.mail-secret-gift-art .secret-bouquet-3d { width: min(100%, 360px); }
+
+/* Secret Bouquet picker: individual flower and wrapper WebP assets */
+.mail-secret-flower-field{margin:14px 0;padding:13px 10px 10px;border:1px solid rgba(176,155,120,.35);border-radius:14px}
+.mail-secret-flower-field[hidden]{display:none!important}
+.mail-secret-flower-field legend{padding:0 8px;color:#9b8b69;font-size:10px;letter-spacing:1.7px}
+.mail-secret-flower-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mail-flower-option{min-width:0;min-height:88px;padding:6px 3px;border:1px solid rgba(176,155,120,.22);border-radius:11px;background:linear-gradient(145deg,#fffdf8,#f4ecdf);color:#777064;display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer}
+.mail-flower-option img{width:100%;height:58px;object-fit:contain;display:block}
+.mail-flower-option small{font-size:9px;line-height:1.15;text-align:center}
+.mail-flower-option.active{border-color:#b99a6b;background:rgba(185,154,107,.12);box-shadow:inset 0 0 0 1px #b99a6b;color:#17263a}
+.mail-secret-wrapper-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mail-wrapper-option img{width:100%;height:62px;object-fit:contain;display:block}
+.mail-wrapper-option span{display:none}
+.mail-secret-bouquet-preview{margin:10px auto 14px;max-width:320px}
+.mail-secret-bouquet-preview:empty{display:none}.mail-secret-bouquet-preview:not(:empty)::before{content:"BOUQUET PREVIEW";display:block;margin:0 0 5px;text-align:center;color:#9b8b69;font-size:9px;letter-spacing:1.8px}
+.secret-bouquet-3d.secret-bouquet-composed{position:relative;width:min(100%,360px);aspect-ratio:600/520;margin:0 auto;isolation:isolate;filter:drop-shadow(0 12px 13px rgba(67,52,37,.14));overflow:visible}
+.secret-bouquet-blooms{position:absolute;inset:0 0 18%;z-index:1;overflow:hidden}
+.secret-bouquet-bloom{position:absolute;left:var(--bloom-x);top:var(--bloom-y);width:27%;height:66%;object-fit:contain;object-position:center bottom;transform:rotate(var(--bloom-rotate)) scale(var(--bloom-scale));transform-origin:50% 85%;z-index:var(--bloom-z);filter:drop-shadow(0 3px 2px rgba(48,42,32,.10));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.secret-bouquet-3d-composed .secret-bouquet-3d-wrap,.secret-bouquet-3d.secret-bouquet-composed .secret-bouquet-3d-wrap{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.mail-secret-gift-art .secret-bouquet-3d.secret-bouquet-composed{width:min(100%,380px)}
+.secret-bloom-art .secret-bouquet-3d.secret-bouquet-composed{width:100%}
+@media(max-width:420px){.mail-secret-flower-options{gap:5px}.mail-flower-option{min-height:78px}.mail-flower-option img{height:50px}.mail-wrapper-option img{height:52px}.mail-secret-bouquet-preview{max-width:270px}}
+.secret-bouquet-bloom{width:18%;height:50%;object-position:center top}
+.secret-bouquet-3d.secret-bouquet-composed .secret-bouquet-3d-wrap{inset:auto 5% 0;width:90%;height:90%;object-fit:fill}
+.secret-bouquet-3d.secret-bouquet-composed .secret-bouquet-3d-wrap{inset:auto 9% 0;width:82%;height:82%;object-fit:fill}
+.secret-bouquet-stems{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+
+
+/* Final Secret Bouquet artwork: complete florist arrangement, not separate flower sprites. */
+.secret-bouquet-3d.secret-bouquet-composed {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 1400 / 1500;
+  margin: 0 auto;
+  isolation: isolate;
+  filter: drop-shadow(0 12px 14px rgba(67,52,37,.12));
+  overflow: visible;
+}
+.secret-bouquet-3d.secret-bouquet-composed .secret-bouquet-3d-flowers {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mail-secret-bouquet-preview { width: min(100%, 340px); margin: 12px auto 16px; }
+.mail-secret-gift-art .secret-bouquet-3d.secret-bouquet-composed { width: min(100%, 370px); }
+.secret-bloom-art .secret-bouquet-3d.secret-bouquet-composed { width: 100%; }
+.mail-secret-style-card {
+  display:flex; align-items:center; gap:12px; padding:12px;
+  border:1px solid rgba(176,155,120,.28); border-radius:12px;
+  background:linear-gradient(145deg,#fffdf8,#f5eddf);
+}
+.mail-secret-style-art {
+  display:grid; place-items:center; flex:0 0 42px; height:42px;
+  border-radius:50%; background:#f1e8d8; color:#b39865; font-size:23px;
+}
+.mail-secret-style-card strong { display:block; color:#17263a; font:17px Georgia,serif; }
+.mail-secret-style-card small { display:block; margin-top:4px; color:#81796f; font-size:11px; line-height:1.45; }
+@media(max-width:420px) {
+  .mail-secret-bouquet-preview { width:min(100%,300px); }
+  .mail-secret-gift-art .secret-bouquet-3d.secret-bouquet-composed { width:min(100%,330px); }
+}
+
+
+/* MARVÉA 15-image secret bouquet picker */
+.mail-secret-flower-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.mail-flower-option { min-width:0; min-height:112px; padding:7px 5px; border:1px solid rgba(176,155,120,.28); border-radius:12px; background:linear-gradient(145deg,#fffdf8,#f3ecdf); color:#777064; display:grid; justify-items:center; align-content:center; gap:5px; cursor:pointer; }
+.mail-flower-option img { width:100%; height:82px; object-fit:contain; display:block; }
+.mail-flower-option small { font-size:10px; line-height:1.2; text-align:center; }
+.mail-flower-option.active { border-color:#b99a6b; background:rgba(185,154,107,.12); box-shadow:inset 0 0 0 1px #b99a6b; color:#17263a; }
+.mail-secret-wrapper-field { display:none !important; }
+.mail-secret-bouquet-preview { width:min(100%,330px); margin:12px auto 16px; }
+.secret-bouquet-asset-art { width:100%; aspect-ratio:1/1; display:grid; place-items:center; overflow:hidden; }
+.secret-bouquet-asset-art img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.mail-secret-gift-art .secret-bouquet-asset-art { width:min(100%,390px); margin:0 auto; }
+.secret-bloom-art .secret-bouquet-asset-art { width:100%; }
+@media(max-width:420px) { .mail-secret-flower-options { gap:6px; } .mail-flower-option { min-height:94px; padding:5px 3px; } .mail-flower-option img { height:66px; } .mail-flower-option small { font-size:9px; } .mail-secret-bouquet-preview { width:min(100%,285px); } }
+
+
+/* MARVÉA FIX — identity verification must appear above the letter composer */
+#marveaDialogOverlay.marvea-dialog-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  isolation: isolate;
+}
+#mailComposeOverlay.mail-compose-overlay {
+  z-index: 310 !important;
+}

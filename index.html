@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MARVÉA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <title>MARVÉA</title>
+
+  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="manifest" href="/MARVEA/manifest.json">
+  <link rel="apple-touch-icon" href="./marvea-apple-touch-icon.png">
+</head>
+
+<body>
+
+
+  
+<!-- MARVÉA ACCOUNT SCREEN -->
+<div id="authScreen" class="auth-screen" hidden>
+
+  <div class="auth-panel">
+
+    <p class="auth-eyebrow">YOUR PRIVATE LITTLE WORLD</p>
+
+    <h1 id="authTitle">Sign in</h1>
+
+    <p id="authSubtitle">
+      Enter your account details to continue.
+    </p>
+
+    <form id="authForm">
+
+    
+<div id="authUsernameGroup" hidden>
+  <label for="authUsername">MARVÉA Username</label>
+  <input
+    type="text"
+    id="authUsername"
+    placeholder="Choose a username"
+    autocomplete="username"
+    minlength="3"
+    maxlength="20"
+    pattern="[a-zA-Z0-9_]+"
+  >
+  <small>3–20 characters. Letters, numbers, and underscores only.</small>
+</div>
+
+
+      <label for="authEmail">Email</label>
+      <input
+        type="email"
+        id="authEmail"
+        placeholder="Your email address"
+        autocomplete="email"
+        required
+      >
+
+      <label for="authPassword">Password</label>
+      <input
+        type="password"
+        id="authPassword"
+        placeholder="Your password"
+        autocomplete="current-password"
+        minlength="6"
+        required
+      >
+
+      <p id="authMessage" role="status"></p>
+
+      <button type="submit" id="authSubmit">
+        Sign in
+      </button>
+
+    </form>
+
+    <p class="auth-switch">
+      <span id="authSwitchText">New to MARVÉA?</span>
+      <button type="button" id="authSwitch">
+        Create account
+      </button>
+    </p>
+
+  </div>
+</div>
+
+
+<!-- SECURITY SCREEN -->
+<div id="pinScreen" class="pin-screen">
+
+  <!-- PIN SCREEN ACCOUNT MENU -->
+  <div class="pin-account-menu" id="pinAccountMenu">
+    <button
+      type="button"
+      id="pinAccountMenuToggle"
+      class="pin-account-trigger"
+      aria-label="Account options"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="pinAccountDropdown"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.4"></circle>
+        <path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8"></path>
+      </svg>
+    </button>
+    <div class="pin-account-dropdown" id="pinAccountDropdown" hidden>
+      <button type="button" id="pinSwitchAccountBtn">Switch Account</button>
+      <button type="button" id="pinSignOutBtn">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="security-card">
+
+    <div class="security-brand">MARV<span>É</span>A</div>
+
+    <p class="security-eyebrow">YOUR PRIVATE LITTLE WORLD</p>
+
+    <h2 id="securityTitle">Welcome back.</h2>
+
+    <p id="securityMessage">
+      Enter your PIN to continue.
+    </p>
+
+    <!-- PIN PANEL -->
+    <div id="pinPanel">
+
+      <div id="pinDots" class="pin-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- PIN KEYPAD -->
+      <div class="pin-keypad">
+        <button type="button" data-digit="1">1</button>
+        <button type="button" data-digit="2">2</button>
+        <button type="button" data-digit="3">3</button>
+
+        <button type="button" data-digit="4">4</button>
+        <button type="button" data-digit="5">5</button>
+        <button type="button" data-digit="6">6</button>
+
+        <button type="button" data-digit="7">7</button>
+        <button type="button" data-digit="8">8</button>
+        <button type="button" data-digit="9">9</button>
+
+        <button type="button" data-action="clear">C</button>
+        <button type="button" data-digit="0">0</button>
+        <button type="button" data-action="delete">⌫</button>
+      </div>
+
+      <!-- FORGOT PIN -->
+<button
+  type="button"
+  id="forgotPinBtn"
+  class="forgot-pin-btn"
+  onclick="forgotPin()"
+>
+  Forgot PIN?
+</button>
+
+    </div>
+
+    <!-- PASSPHRASE PANEL -->
+    <div id="passphrasePanel" hidden>
+      <input
+        id="passphraseInput"
+        type="password"
+        autocomplete="off"
+        placeholder="Enter your vault passphrase"
+      >
+
+      <button
+        type="button"
+        id="passphraseSubmit"
+        class="security-submit"
+      >
+        CONTINUE
+      </button>
+    </div>
+
+    <!-- SECURITY ERROR -->
+    <p id="securityError" class="security-error"></p>
+
+  </div>
+</div>
+
+
+
+<!-- MAIN APP -->
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="logo">MARV<span>É</span>A</div>
+      <p class="tagline">A WORLD MADE QUIETLY FOR YOU</p>
+    </div>
+
+    <button
+      onclick="showPage('profile')"
+      class="profile-btn"
+      aria-label="Settings"
+    >✧</button>
+  </header>
+
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+
+      <p class="eyebrow">YOUR PRIVATE LITTLE WORLD</p>
+
+      <h1>Welcome home.</h1>
+
+      <p class="subtitle">
+        A place for moments, thoughts, and everything worth keeping.
+      </p>
+
+      
+<!-- DAILY BOUQUET -->
+<div class="bouquet-card">
+  <p class="eyebrow">DAILY FLOWER</p>
+
+  <h2>Your growing bouquet</h2>
+
+  <div id="bouquetPreview" class="bouquet-preview">
+    🌷
+  </div>
+
+  <p id="bouquetProgress">Day 1 of 30</p>
+
+  <button id="claimFlowerBtn" onclick="claimDailyFlower()">
+    CLAIM TODAY'S FLOWER
+  </button>
+</div>
+
+
+      <div class="hero">
+        <p class="eyebrow">A LITTLE REMINDER</p>
+
+        <h2>A world made quietly for you.</h2>
+
+        <p>Some things are too precious to leave scattered.</p>
+
+        <button onclick="openModal('keepsake')">
+          SAVE A MEMORY ↗
+        </button>
+      </div>
+
+      <h2 class="section-title">Your little collection</h2>
+
+      <div class="quick-grid">
+
+        <button onclick="openModal('photo')">
+          <span>▧</span>PHOTO
+        </button>
+
+        <button onclick="openModal('journal')">
+          <span>✎</span>JOURNAL
+        </button>
+
+        <button onclick="openModal('date')">
+          <span>♡</span>IMPORTANT DATE
+        </button>
+
+      </div>
+
+      <h2 class="section-title">Recently saved</h2>
+
+      <div id="homeRecent"></div>
+
+    </section>
+
+
+    <!-- GALLERY -->
+    <section id="gallery" class="page">
+
+      <p class="eyebrow">MOMENTS IN TIME</p>
+
+      <h1>Gallery</h1>
+
+      <p class="subtitle">
+        Little snapshots worth remembering.
+      </p>
+
+      <button class="add-btn" onclick="openModal('photo')">
+        ＋ ADD PHOTO
+      </button>
+
+      <div id="galleryGrid" class="cards"></div>
+
+    </section>
+
+
+    <!-- JOURNAL -->
+    <section id="journal" class="page">
+
+      <p class="eyebrow">WORDS THAT STAY</p>
+
+      <h1>Journal</h1>
+
+      <p class="subtitle">
+        Thoughts, letters, and words to keep.
+      </p>
+
+      <button class="add-btn" onclick="openModal('journal')">
+        ＋ WRITE
+      </button>
+
+      <div class="journal-view-switch" role="tablist" aria-label="Journal collections">
+        <button type="button" class="journal-view-btn active" data-journal-view="mine" onclick="showJournalView('mine')">MY JOURNAL</button>
+        <button type="button" class="journal-view-btn" data-journal-view="shared" onclick="showJournalView('shared')">SHARED WITH ME</button>
+      </div>
+      <div id="journalList"></div>
+      <div id="sharedJournalList" hidden></div>
+
+    </section>
+
+
+    <!-- KEEPSAKES -->
+    <section id="keepsakes" class="page">
+
+      <p class="eyebrow">COLLECTED WITH CARE</p>
+
+      <h1>Keepsakes</h1>
+
+      <p class="subtitle">
+        The little things that mean a lot.
+      </p>
+
+      <button class="add-btn" onclick="openModal('keepsake')">
+        ＋ ADD MEMORY
+      </button>
+
+      <div class="keepsake-switch" role="tablist" aria-label="Keepsake collections">
+        <button type="button" class="keepsake-switch-btn active" data-keepsake-view="mine" onclick="showKeepsakeView('mine')">MY KEEPSAKES</button>
+        <button type="button" class="keepsake-switch-btn" data-keepsake-view="shared" onclick="showKeepsakeView('shared')">SHARED WITH ME</button>
+      </div>
+      <div id="keepsakeList"></div>
+      <div id="sharedKeepsakeList" hidden></div>
+
+    </section>
+
+
+    <!-- IMPORTANT DATES -->
+    <section id="dates" class="page">
+
+      <p class="eyebrow">MARK THE MOMENTS</p>
+
+      <h1>Important dates</h1>
+
+      <p class="subtitle">
+        Days worth remembering.
+      </p>
+
+      <button class="add-btn" onclick="openModal('date')">
+        ＋ ADD DATE
+      </button>
+
+      <div id="dateList"></div>
+
+    </section>
+
+    
+<!-- MY BOUQUETS -->
+<section id="bouquets" class="page">
+
+  <p class="eyebrow">A COLLECTION OF BLOOMS</p>
+
+  <h1>My Bouquets</h1>
+
+  <p class="subtitle">
+    Every month, a bouquet to remember.
+  </p>
+
+  <div id="bouquetArchive" class="bouquet-archive">
+    <p class="empty-message">Your bouquets will appear here.</p>
+  </div>
+
+  <section class="secret-blooms-section" aria-labelledby="secretBloomsTitle">
+    <p class="eyebrow">A PRIVATE LITTLE GIFT</p>
+    <h2 id="secretBloomsTitle">Little Gifts</h2>
+    <p class="subtitle">Thoughtful gifts saved from letters.</p>
+    <div id="secretBloomsShelf" class="secret-blooms-grid">
+      <p class="empty-message">Your shelf is waiting for blooms.</p>
+    </div>
+  </section>
+
+</section>
+
+
+
+<!-- PROFILE / SETTINGS -->
+<section id="profile" class="page">
+
+  <p class="eyebrow">YOUR PROFILE</p>
+  <h1>Account</h1>
+
+  <!-- PROFILE CARD -->
+  <div class="account-profile">
+
+    <div class="profile-main">
+
+      <label class="profile-upload" for="profilePhotoInput">
+        <div class="profile-avatar" id="profileAvatarPlaceholder">
+          <span>+</span>
+          <small>Add photo</small>
+        </div>
+
+        <img
+          id="profilePhotoPreview"
+          class="profile-avatar-image"
+          alt="Profile photo"
+          hidden
+        >
+      </label>
+
+      <input
+        type="file"
+        id="profilePhotoInput"
+        accept="image/*"
+        hidden
+      >
+
+      <div class="profile-identity">
+        <h2 id="profileDisplayName">Your name</h2>
+        <p id="profileUsername">@username</p>
+      </div>
+
+      <button
+        class="profile-edit-btn"
+        id="editProfileBtn"
+        type="button"
+      >
+        Edit profile
+      </button>
+
+    </div>
+
+    <!-- PROFILE QUOTE DISPLAY -->
+    <p
+      id="profileCardQuote"
+      class="profile-card-quote"
+      hidden
+    ></p>
+
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="editProfileOverlay" class="edit-profile-overlay" hidden>
+
+    <div class="edit-profile-modal">
+
+      <p class="eyebrow">MARVÉA ACCOUNT</p>
+      <h2>Edit profile</h2>
+
+      <label for="editDisplayName">Display name</label>
+      <input
+        type="text"
+        id="editDisplayName"
+        placeholder="Your display name"
+        maxlength="40"
+      >
+
+      <label for="editUsername">Username</label>
+
+      <div class="username-field">
+        <span>@</span>
+        <input
+          type="text"
+          id="editUsername"
+          placeholder="username"
+          maxlength="20"
+          autocomplete="off"
+        >
+      </div>
+
+      <p id="usernameMessage" class="username-message">
+        Use 3–20 letters, numbers, or underscores.
+      </p>
+
+      <!-- CUSTOMIZE PROFILE CARD BUTTON -->
+      <button
+        type="button"
+        id="openProfileDesign"
+        class="profile-design-btn"
+      >
+        <span class="profile-design-icon">✦</span>
+
+        <span class="profile-design-text">
+          <strong>Customize Profile Card</strong>
+          <small>Choose a color and add your personal quote</small>
+        </span>
+
+        <span class="profile-design-arrow"></span>
+      </button>
+
+      <!-- EDIT PROFILE ACTIONS -->
+      <div class="edit-profile-actions">
+
+        <button
+          type="button"
+          id="cancelProfileEdit"
+        >
+          CANCEL
+        </button>
+
+        <button
+          type="button"
+          id="saveProfileEdit"
+        >
+          SAVE CHANGES
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  
+<!-- PROFILE DESIGN MODAL -->
+<div id="profileDesignOverlay" class="edit-profile-overlay" hidden>
+
+  <div class="edit-profile-modal profile-design-modal">
+
+    <p class="eyebrow">MARVÉA PERSONALIZATION</p>
+    <h2>Design your card</h2>
+
+    <p class="design-section-label">CHOOSE YOUR STYLE</p>
+
+    <!-- DESIGN GALLERY -->
+    <div class="design-gallery">
+
+      <button type="button"
+        class="profile-theme design-preset"
+        data-theme="midnight">
+
+        <span class="design-mini midnight-mini">
+          <span class="mini-stars">✦ · ✧</span>
+          <span class="mini-line"></span>
+          <span class="mini-quote">Your story</span>
+          <span class="mini-bottom">✧</span>
+        </span>
+
+        <span class="design-name">Midnight Elegance</span>
+      </button>
+
+      <button type="button"
+        class="profile-theme design-preset"
+        data-theme="cream">
+
+        <span class="design-mini ivory-mini">
+          <span class="mini-flower">✿</span>
+          <span class="mini-line"></span>
+          <span class="mini-quote">Your story</span>
+          <span class="mini-flower bottom-flower">❀</span>
+        </span>
+
+        <span class="design-name">Ivory Bloom</span>
+      </button>
+
+      <button type="button"
+        class="profile-theme design-preset"
+        data-theme="sage">
+
+        <span class="design-mini sage-mini">
+          <span class="mini-leaf">❧</span>
+          <span class="mini-line"></span>
+          <span class="mini-quote">Your story</span>
+          <span class="mini-leaf bottom-leaf">❧</span>
+        </span>
+
+        <span class="design-name">Botanical</span>
+      </button>
+
+      <button type="button"
+        class="profile-theme design-preset"
+        data-theme="blue">
+
+        <span class="design-mini blue-mini">
+          <span class="mini-cloud">☁</span>
+          <span class="mini-line"></span>
+          <span class="mini-quote">Your story</span>
+          <span class="mini-stars">✧ · ✦</span>
+        </span>
+
+        <span class="design-name">Blue Hour</span>
+      </button>
+
+      <button type="button"
+        class="profile-theme design-preset"
+        data-theme="blush">
+
+        <span class="design-mini blush-mini">
+          <span class="mini-flower">❀</span>
+          <span class="mini-line"></span>
+          <span class="mini-quote">Your story</span>
+          <span class="mini-flower bottom-flower">✿</span>
+        </span>
+
+        <span class="design-name">Blush Letter</span>
+      </button>
+
+    </div>
+
+    <!-- PERSONAL QUOTE -->
+    <div class="design-editor-section">
+
+      <label for="profileQuote" class="customization-field">
+        Personal quote
+      </label>
+
+      <textarea
+        id="profileQuote"
+        placeholder="Write something meaningful to you..."
+        maxlength="120"
+        rows="3"
+      ></textarea>
+
+      <label for="quoteSuggestions" class="customization-field">
+        Need inspiration?
+      </label>
+
+      <select id="quoteSuggestions">
+        <option value="">Choose a quote suggestion</option>
+        <option>Some things are meant to be treasured.</option>
+        <option>A little world of meaningful things.</option>
+        <option>Where memories find a home.</option>
+        <option>Quiet moments, lasting memories.</option>
+        <option>Collected with care, kept with love.</option>
+        <option>My own little corner of the world.</option>
+      </select>
+
+    </div>
+
+    <!-- LIVE PREVIEW -->
+    <div class="profile-style-preview">
+      <p class="preview-label">LIVE PREVIEW</p>
+      <p id="profileQuotePreview">
+        Some things are meant to be treasured.
+      </p>
+    </div>
+
+    <!-- DESIGN ACTIONS -->
+    <div class="edit-profile-actions">
+
+      <button type="button" id="cancelProfileDesign">
+        CANCEL
+      </button>
+
+      <button type="button" id="saveProfileDesign">
+        SAVE DESIGN
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+      
+
+  <!-- APP SETTINGS -->
+  <div class="profile-settings">
+
+    <button class="setting-btn" onclick="exportData()">
+      Export memories
+    </button>
+
+    <button
+      class="setting-btn"
+      onclick="document.getElementById('backupFile').click()"
+    >
+      Import backup
+    </button>
+
+    <input
+      type="file"
+      id="backupFile"
+      accept=".json"
+      hidden
+      onchange="importData(event)"
+    >
+
+    <button class="setting-btn danger" onclick="resetApp()">
+      Reset app data
+    </button>
+
+    <button
+      class="setting-btn"
+      onclick="window.signOutMarvea()"
+    >
+      Sign out
+    </button>
+
+  </div>
+
+  <!-- RESET CONFIRMATION -->
+  <div id="resetOverlay" class="reset-overlay">
+
+    <div class="reset-modal">
+
+      <span class="reset-flower">✿</span>
+
+      <p class="eyebrow">MARVÉA</p>
+      <h2>Begin again?</h2>
+
+      <p class="reset-message">
+        All memories and collected bouquets will be permanently erased.
+      </p>
+
+      <div class="reset-actions">
+
+        <button
+          onclick="closeResetModal()"
+          class="reset-cancel"
+        >
+          KEEP MEMORIES
+        </button>
+
+        <button
+          onclick="confirmReset()"
+          class="reset-confirm"
+        >
+          RESET EVERYTHING
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  
+
+  </main>
+
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+
+    <button
+      class="nav-btn active"
+      data-page="home"
+      onclick="showPage('home')"
+    >
+      <span>⌂</span>HOME
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="gallery"
+      onclick="showPage('gallery')"
+    >
+      <span>▧</span>GALLERY
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="journal"
+      onclick="showPage('journal')"
+    >
+      <span>✎</span>JOURNAL
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="keepsakes"
+      onclick="showPage('keepsakes')"
+    >
+      <span>♡</span>KEEPSAKES
+    </button>
+
+    <button
+      class="nav-btn"
+      data-page="dates"
+      onclick="showPage('dates')"
+    >
+      <span>▦</span>DATES
+    </button>
+
+    
+<button
+  class="nav-btn"
+  data-page="bouquets"
+  onclick="showPage('bouquets')"
+>
+  <span>❀</span>BOUQUETS
+</button>
+
+
+  </nav>
+
+
+  <!-- FLOATING ADD BUTTON -->
+  <button
+    class="fab"
+    onclick="toggleFab()"
+    aria-label="Add memory"
+  >＋</button>
+
+
+  <!-- FLOATING MENU -->
+  <div id="fabMenu" class="fab-menu">
+
+    <button onclick="openModal('photo')">
+      ▧ Add photo
+    </button>
+
+    <button onclick="openModal('journal')">
+      ✎ Write journal
+    </button>
+
+    <button onclick="openModal('keepsake')">
+      ♡ Save keepsake
+    </button>
+
+    <button onclick="openModal('date')">
+      ▦ Add date
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+<div
+  id="modalOverlay"
+  class="modal-overlay"
+  onclick="overlayClose(event)"
+>
+
+  <div class="modal">
+
+    <div class="modal-head">
+
+      <h2 id="modalTitle">Add memory</h2>
+
+      <button
+        class="close-btn"
+        onclick="closeModal()"
+        aria-label="Close"
+      >×</button>
+
+    </div>
+
+    <form id="entryForm" onsubmit="saveEntry(event)">
+
+      <div id="modalFields"></div>
+
+      <button class="primary-btn" type="submit">
+        SAVE TO MARVÉA
+      </button>
+
+      <button
+        class="secondary-btn"
+        type="button"
+        onclick="closeModal()"
+      >
+        CANCEL
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div
+  id="deleteConfirmOverlay"
+  class="delete-confirm-overlay"
+>
+
+  <div class="delete-confirm-card">
+
+    <div class="delete-confirm-icon">✧</div>
+
+    <p class="delete-confirm-label">
+      MARVÉA COLLECTION
+    </p>
+
+    <h2>Delete this memory?</h2>
+
+    <p class="delete-confirm-message">
+      This memory will be permanently removed from your collection.
+    </p>
+
+    <div class="delete-confirm-actions">
+
+      <button
+        type="button"
+        class="delete-cancel-btn"
+        onclick="closeDeleteConfirm()"
+      >
+        CANCEL
+      </button>
+
+      <button
+        type="button"
+        class="delete-confirm-btn"
+        onclick="confirmDeleteEntry()"
+      >
+        DELETE
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- MARVÉA CUSTOM CONFIRMATION DIALOG -->
+<div id="marveaDialogOverlay" class="marvea-dialog-overlay" aria-hidden="true">
+  <section class="marvea-dialog-card" role="dialog" aria-modal="true" aria-labelledby="marveaDialogTitle">
+    <p class="marvea-dialog-kicker">MARVÉA · CONFIRMATION</p>
+    <h2 id="marveaDialogTitle">Are you sure?</h2>
+    <p id="marveaDialogMessage"></p>
+    <div class="marvea-dialog-actions">
+      <button type="button" id="marveaDialogCancel">CANCEL</button>
+      <button type="button" id="marveaDialogConfirm">CONFIRM</button>
+    </div>
+  </section>
+</div>
+
+<!-- MARVÉA CUSTOM INPUT DIALOG -->
+<div id="marveaInputOverlay" class="marvea-dialog-overlay" aria-hidden="true">
+  <section class="marvea-dialog-card" role="dialog" aria-modal="true" aria-labelledby="marveaInputTitle">
+    <p class="marvea-dialog-kicker">MARVÉA · A LITTLE DETAIL</p>
+    <h2 id="marveaInputTitle">A little detail</h2>
+    <p id="marveaInputMessage"></p>
+    <input id="marveaInputValue" class="marvea-dialog-input" type="text" maxlength="120" autocomplete="off">
+    <div class="marvea-dialog-actions">
+      <button type="button" id="marveaInputCancel">CANCEL</button>
+      <button type="button" id="marveaInputConfirm">SAVE</button>
+    </div>
+  </section>
+</div>
+
+<!-- CHOOSE A JOURNAL BOOK WHEN SAVING A LETTER -->
+<div id="journalBookPickerOverlay" class="marvea-dialog-overlay" aria-hidden="true">
+  <section class="marvea-dialog-card" role="dialog" aria-modal="true" aria-labelledby="journalBookPickerTitle">
+    <p class="marvea-dialog-kicker">MARVÉA JOURNAL · SAVE A LETTER</p>
+    <h2 id="journalBookPickerTitle">Choose its home</h2>
+    <p>Save this letter inside an existing book or create a new collection.</p>
+    <select id="journalBookPickerSelect" class="marvea-dialog-input"></select>
+    <div class="marvea-dialog-actions">
+      <button type="button" id="journalBookPickerCancel">CANCEL</button>
+      <button type="button" id="journalBookPickerConfirm">CONTINUE</button>
+    </div>
+  </section>
+</div>
+
+<!-- SHARE KEEPSAKE -->
+<div id="shareKeepsakeOverlay" class="marvea-dialog-overlay" aria-hidden="true">
+  <form id="shareKeepsakeForm" class="marvea-dialog-card" role="dialog" aria-modal="true">
+    <p class="marvea-dialog-kicker">PRIVATE KEEPSAKE</p>
+    <h2>Share a keepsake</h2>
+    <p>Choose a MARVÉA username. The keepsake is encrypted before it is shared.</p>
+    <label class="mail-field">RECIPIENT USERNAME
+      <input id="shareKeepsakeUsername" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required placeholder="their_username">
+    </label>
+    <div class="marvea-dialog-actions">
+      <button type="button" onclick="closeShareKeepsake()">CANCEL</button>
+      <button type="submit" id="shareKeepsakeSubmit">SHARE SECURELY</button>
+    </div>
+  </form>
+</div>
+
+<!-- PHOTO VIEWER -->
+<div id="imageViewer" onclick="closeViewer()">
+
+  <button
+    class="viewer-close"
+    onclick="closeViewer()"
+    aria-label="Close image"
+  >×</button>
+
+  <img
+    id="viewerImage"
+    src=""
+    alt="Photo"
+  >
+
+</div>
+
+
+
+<!-- MARVÉA MAIL — LETTER OPENS OUTSIDE THE INBOX -->
+<section id="mailDirectOverlay" class="mail-direct-overlay" aria-hidden="true">
+  <div class="mail-direct-panel">
+    <header class="mail-direct-header"><span>MARVÉA · A PRIVATE LETTER</span><button type="button" aria-label="Close letter" onclick="MARVEA_MAIL.closeDirectLetter()">×</button></header>
+    <div id="mailDirectContent" class="mail-direct-content"></div>
+  </div>
+</section>
+
+<!-- MARVÉA MAIL — FOREGROUND ARRIVAL ANIMATION -->
+<section class="mail-arrival-overlay" id="mailArrivalOverlay" aria-hidden="true">
+  <div class="mail-arrival-card" role="dialog" aria-modal="true" aria-labelledby="mailArrivalTitle">
+    <button type="button" class="mail-arrival-close" id="mailArrivalClose" aria-label="Close notification"
+      onclick="MARVEA_MAIL.dismissArrival()">×</button>
+    <div class="mail-arrival-scroll" id="mailArrivalScroll">
+      <p class="mail-arrival-kicker">A PRIVATE DELIVERY</p>
+      <button type="button" class="mail-arrival-envelope" id="mailArrivalEnvelope"
+        aria-label="Open your new letter" onclick="MARVEA_MAIL.openInboxFromArrival()">
+        <span class="mail-arrival-paper" aria-hidden="true"></span>
+        <span class="mail-arrival-back"></span>
+        <span class="mail-arrival-flap"></span>
+        <span class="mail-arrival-seal">✦</span>
+      </button>
+      <h2 id="mailArrivalTitle">A letter has arrived</h2>
+      <p class="mail-arrival-sender" id="mailArrivalSender">FROM · MARVÉA</p>
+    </div>
+    <div class="mail-arrival-actions">
+      <button type="button" class="mail-arrival-open" id="mailArrivalOpen"
+        onclick="MARVEA_MAIL.openInboxFromArrival()">OPEN LETTER</button>
+      <button type="button" class="mail-arrival-later" id="mailArrivalLater"
+        onclick="MARVEA_MAIL.dismissArrival()">LATER</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARVÉA JOURNAL BOOK ARRIVAL -->
+<section class="journal-arrival-overlay" id="journalArrivalOverlay" aria-hidden="true">
+  <div class="journal-arrival-card">
+    <button type="button" class="journal-arrival-close" aria-label="Close notification" onclick="MARVEA_JOURNAL.dismissArrival()">×</button>
+    <p class="journal-arrival-kicker">A BOOK FOR YOU</p>
+    <button type="button" class="journal-arrival-book" id="journalArrivalBook" aria-label="Open shared journal book" onclick="MARVEA_JOURNAL.openArrivalBook()">
+      <span class="journal-arrival-cover"><span>MARVÉA</span><i>✧</i><small>A COLLECTION OF WORDS</small></span>
+      <span class="journal-arrival-pages"></span>
+    </button>
+    <h2>A journal was shared</h2>
+    <p id="journalArrivalSender">FROM · MARVÉA</p>
+    <div class="journal-arrival-actions">
+      <button type="button" class="journal-arrival-later" onclick="MARVEA_JOURNAL.dismissArrival()">LATER</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARVÉA MAIL: VISUAL PROTOTYPE -->
+<button class="mailbox-fab" id="mailboxFab" type="button"
+  aria-label="Open MARVÉA Mail" aria-controls="mailboxOverlay"
+  aria-expanded="false" onclick="MARVEA_MAIL.open()">
+  <span class="mail-bubble">
+    <span class="mail-bubble-envelope">
+      <span class="mail-bubble-flap"></span>
+      <span class="mail-bubble-seal">✦</span>
+    </span>
+  </span>
+  <span class="mailbox-count" id="mailboxCount" hidden>0</span>
+</button>
+
+<section class="mail-overlay" id="mailboxOverlay" aria-hidden="true">
+  <div class="mail-panel">
+    <header class="mail-header">
+      <h2>Mailbox</h2>
+      <button class="mail-close" type="button" aria-label="Close mailbox" onclick="MARVEA_MAIL.close()">×</button>
+    </header>
+    <div class="mail-tabs" role="tablist" aria-label="Mailbox folders">
+      <button class="mail-tab active" type="button" data-folder="inbox" onclick="MARVEA_MAIL.selectFolder('inbox')">Inbox</button>
+      <button class="mail-tab" type="button" data-folder="sent" onclick="MARVEA_MAIL.selectFolder('sent')">Sent</button>
+      <button class="mail-tab" type="button" data-folder="drafts" onclick="MARVEA_MAIL.selectFolder('drafts')">Drafts</button>
+      <button class="mail-tab" type="button" data-folder="outbox" onclick="MARVEA_MAIL.selectFolder('outbox')">Outbox</button>
+
+    </div>
+    <div class="mail-content" id="mailContent">
+      <div class="mail-empty">
+        <span class="mail-empty-icon">✉</span>
+        <h3>Your mailbox is waiting</h3>
+        <p>When a letter arrives, it will find a place here.</p>
+      </div>
+    </div>
+    <footer class="mail-footer">
+      <span class="mail-security-note">MARVÉA MAIL</span>
+      <button class="mail-compose" type="button" onclick="MARVEA_MAIL.compose()">＋ Write a letter</button>
+    </footer>
+  </div>
+</section>
+
+<section class="mail-compose-overlay" id="mailComposeOverlay" aria-hidden="true">
+  <form class="mail-compose-card" id="mailComposeForm">
+    <header class="mail-compose-head">
+      <div><p class="mail-eyebrow">A LETTER FROM YOU</p><h2>Write a letter</h2><p class="mail-compose-subtitle">Make every word feel personal.</p></div>
+      <div class="mail-compose-head-actions">
+        <button class="mail-secret-toggle" id="mailSecretBouquetToggle" type="button" aria-label="Attach a secret bouquet" aria-pressed="false" title="Attach a secret bouquet">✿</button>
+        <button class="mail-close" type="button" aria-label="Close compose" onclick="MARVEA_MAIL.closeCompose()">×</button>
+      </div>
+    </header>
+    <label class="mail-field">TO · MARVÉA USERNAME
+      <input name="recipient" maxlength="20" autocomplete="off" placeholder="their_username" required>
+    </label>
+    <label class="mail-field">SUBJECT
+      <input name="subject" maxlength="100" placeholder="A letter for you">
+    </label>
+    <label class="mail-field">YOUR LETTER
+      <textarea name="body" maxlength="10000" placeholder="Write something meaningful..." required></textarea>
+    </label>
+    <fieldset class="mail-paper-field">
+      <legend>CHOOSE YOUR LETTER PAPER</legend>
+      <div class="mail-paper-options" id="mailPaperOptions">
+        <button type="button" class="mail-paper-option active" data-paper="classic" aria-pressed="true">
+          <span class="mail-paper-swatch paper-classic"><i>✦</i></span><span>Classic</span>
+        </button>
+        <button type="button" class="mail-paper-option" data-paper="blush" aria-pressed="false">
+          <span class="mail-paper-swatch paper-blush"><i>♡</i></span><span>Blush Hearts</span>
+        </button>
+        <button type="button" class="mail-paper-option" data-paper="lavender" aria-pressed="false">
+          <span class="mail-paper-swatch paper-lavender"><i>✧</i></span><span>Lavender</span>
+        </button>
+        <button type="button" class="mail-paper-option" data-paper="blue" aria-pressed="false">
+          <span class="mail-paper-swatch paper-blue"><i>✦</i></span><span>Blue Note</span>
+        </button>
+        <button type="button" class="mail-paper-option" data-paper="sage" aria-pressed="false">
+          <span class="mail-paper-swatch paper-sage"><i>❀</i></span><span>Sage</span>
+        </button>
+        <button type="button" class="mail-paper-option" data-paper="rose" aria-pressed="false">
+          <span class="mail-paper-swatch paper-rose"><i>♥</i></span><span>Rose Gold</span>
+        </button>
+      </div>
+      <input type="hidden" name="paper" id="mailPaperValue" value="classic">
+      <p class="mail-paper-hint">The chosen paper travels inside your encrypted letter.</p>
+    </fieldset>
+    <fieldset class="mail-secret-flower-field" id="mailSecretFlowerField" hidden>
+      <legend>CHOOSE YOUR SECRET BOUQUET</legend>
+      <div class="mail-secret-flower-options" id="mailSecretFlowerOptions">
+        <button type="button" class="mail-flower-option active" data-bouquet="classic-red-roses" aria-label="Classic Red Roses" aria-pressed="true"><img src="assets/secret-bouquet-flowers/classic-red-roses.webp" alt="" loading="lazy" decoding="async"><small>Classic Red Roses</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="lavender-dreams" aria-label="Lavender Dreams" aria-pressed="false"><img src="assets/secret-bouquet-flowers/lavender-dreams.webp" alt="" loading="lazy" decoding="async"><small>Lavender Dreams</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="lavender-hydrangea-roses" aria-label="Lavender Hydrangea" aria-pressed="false"><img src="assets/secret-bouquet-flowers/lavender-hydrangea-roses.webp" alt="" loading="lazy" decoding="async"><small>Lavender Hydrangea</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="lily-rose-hydrangea" aria-label="Lily & Hydrangea" aria-pressed="false"><img src="assets/secret-bouquet-flowers/lily-rose-hydrangea.webp" alt="" loading="lazy" decoding="async"><small>Lily & Hydrangea</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="pastel-garden-mix" aria-label="Pastel Garden Mix" aria-pressed="false"><img src="assets/secret-bouquet-flowers/pastel-garden-mix.webp" alt="" loading="lazy" decoding="async"><small>Pastel Garden Mix</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="peach-pink-mix" aria-label="Peach & Pink Mix" aria-pressed="false"><img src="assets/secret-bouquet-flowers/peach-pink-mix.webp" alt="" loading="lazy" decoding="async"><small>Peach & Pink Mix</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="pink-lily-romance" aria-label="Pink Lily Romance" aria-pressed="false"><img src="assets/secret-bouquet-flowers/pink-lily-romance.webp" alt="" loading="lazy" decoding="async"><small>Pink Lily Romance</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="sunflower-garden" aria-label="Sunflower Garden" aria-pressed="false"><img src="assets/secret-bouquet-flowers/sunflower-garden.webp" alt="" loading="lazy" decoding="async"><small>Sunflower Garden</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="white-lily-blue-hydrangea" aria-label="White Lily & Blue Hydrangea" aria-pressed="false"><img src="assets/secret-bouquet-flowers/white-lily-blue-hydrangea.webp" alt="" loading="lazy" decoding="async"><small>White Lily & Blue Hydrangea</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="peach-rose-carnation" aria-label="Peach Rose & Carnation" aria-pressed="false"><img src="assets/secret-bouquet-flowers/peach-rose-carnation.webp" alt="" loading="lazy" decoding="async"><small>Peach Rose & Carnation</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="lavender-lisianthus" aria-label="Lavender Lisianthus" aria-pressed="false"><img src="assets/secret-bouquet-flowers/lavender-lisianthus.webp" alt="" loading="lazy" decoding="async"><small>Lavender Lisianthus</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="pink-gerbera-garden" aria-label="Pink Gerbera Garden" aria-pressed="false"><img src="assets/secret-bouquet-flowers/pink-gerbera-garden.webp" alt="" loading="lazy" decoding="async"><small>Pink Gerbera Garden</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="tulip-fields" aria-label="Tulip Fields" aria-pressed="false"><img src="assets/secret-bouquet-flowers/tulip-fields.webp" alt="" loading="lazy" decoding="async"><small>Tulip Fields</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="pink-yellow-lilies" aria-label="Pink & Yellow Lilies" aria-pressed="false"><img src="assets/secret-bouquet-flowers/pink-yellow-lilies.webp" alt="" loading="lazy" decoding="async"><small>Pink & Yellow Lilies</small></button>
+        <button type="button" class="mail-flower-option" data-bouquet="peony-hydrangea-dream" aria-label="Peony Hydrangea Dream" aria-pressed="false"><img src="assets/secret-bouquet-flowers/peony-hydrangea-dream.webp" alt="" loading="lazy" decoding="async"><small>Peony Hydrangea Dream</small></button>
+      </div>
+      <input type="hidden" id="mailSecretFlowerValue" value="classic-red-roses">
+      <p class="mail-paper-hint">Choose one of 15 different bouquets. Your exact choice travels inside your encrypted letter.</p>
+    </fieldset>
+    <div class="mail-secret-bouquet-preview" id="mailSecretBouquetPreview" aria-live="polite"></div>
+    <div class="mail-compose-security"><span class="mail-security-icon">✦</span><p>Encrypted before delivery. Verify first-contact fingerprints separately.</p></div>
+    <button class="mail-compose" id="mailSendBtn" type="button">SEND SECURE LETTER</button>
+    <button class="mail-compose" id="mailSaveDraftBtn" type="submit" style="margin-top:8px">SAVE DRAFT</button>
+  </form>
+</section>
+
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<!-- APP SCRIPTS -->
+<script src="encryption.js"></script>
+<script src="sync.js"></script>
+<!-- Secure Mail dependencies must exist before Journal sharing handlers run. -->
+<script src="mail-crypto.js"></script>
+<script src="mail-key-registry.js"></script>
+<script src="mail-key-trust.js"></script>
+<script src="script.js"></script>
+<script src="mail.js?v=2"></script>
+<script src="profile.js?v=3"></script>
+<script src="auth.js?v=4"></script>
+<script src="pin.js?v=2"></script>
+<script>
+(() => {
+  const wrap = document.getElementById("pinAccountMenu");
+  const toggle = document.getElementById("pinAccountMenuToggle");
+  const dropdown = document.getElementById("pinAccountDropdown");
+  const signOut = document.getElementById("pinSignOutBtn");
+  const switchAccount = document.getElementById("pinSwitchAccountBtn");
+
+  if (!wrap || !toggle || !dropdown || !signOut) return;
+
+  const closeMenu = () => {
+    dropdown.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const willOpen = dropdown.hidden;
+    dropdown.hidden = !willOpen;
+    toggle.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  signOut.addEventListener("click", () => {
+    closeMenu();
+    if (typeof window.signOutMarvea === "function") window.signOutMarvea("signout");
+  });
+
+  switchAccount?.addEventListener("click", () => {
+    closeMenu();
+    if (typeof window.signOutMarvea === "function") window.signOutMarvea("switch");
+  });
+
+  document.addEventListener("click", event => {
+    if (!wrap.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+})();
+</script>
+  
+
+
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "/MARVEA/sw.js",
+        { updateViaCache: "none" }
+      );
+
+      await registration.update();
+
+      console.log("MARVÉA Service Worker registered.");
+
+    } catch (error) {
+      console.error("Service Worker registration failed:", error);
+    }
+  });
+}
+</script>
+
+
+</body>
+</html>
