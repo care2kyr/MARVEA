@@ -1814,14 +1814,19 @@ async function importData(event) {
   let oldStorage = {};
   let keys = null;
   let backupStarted = false;
+  let importStage = "Starting import";
+  let diagnosticPhotos = "Not decrypted";
+  let diagnosticFlowers = "Not decrypted";
 
   try {
+    importStage = "Reading backup file";
     assertImportSession();
 
     const text = await file.text();
 
     assertImportSession();
 
+    importStage = "Checking backup file format";
     const backup = JSON.parse(text);
 
     if (
@@ -1848,6 +1853,7 @@ async function importData(event) {
       return;
     }
 
+    importStage = "Unlocking backup";
     const importedKey = await MARVEA_ENCRYPTION.openKey(
       backupPassword,
       backup.salt
@@ -1855,6 +1861,7 @@ async function importData(event) {
 
     assertImportSession();
 
+    importStage = "Decrypting backup contents";
     const imported = await MARVEA_ENCRYPTION.decrypt(
       backup.payload,
       importedKey
@@ -1862,6 +1869,7 @@ async function importData(event) {
 
     assertImportSession();
 
+    importStage = "Validating restored data";
     if (
       !imported ||
       !isValidData(imported.data) ||
@@ -1870,6 +1878,16 @@ async function importData(event) {
       (typeof imported.colors !== "string" && imported.colors !== null)
     ) {
       throw new Error("Invalid backup contents.");
+    }
+
+    diagnosticPhotos = String(imported.data.photos.length);
+    try {
+      const flowerState = imported.bouquet ? JSON.parse(imported.bouquet) : null;
+      diagnosticFlowers = flowerState && Array.isArray(flowerState.claimedDays)
+        ? String(flowerState.claimedDays.length)
+        : "0 (no current bouquet progress)";
+    } catch (_) {
+      diagnosticFlowers = "Present but unreadable";
     }
 
     // Build storage keys using the original captured UID.
@@ -1890,6 +1908,7 @@ async function importData(event) {
 
     backupStarted = true;
 
+    importStage = "Saving Gallery photos and memories on this phone";
     data = imported.data;
 
     // saveData writes synchronously before its promise resolves.
@@ -1901,6 +1920,7 @@ async function importData(event) {
       throw new Error("Unable to save restored data.");
     }
 
+    importStage = "Saving Claim Flowers progress and bouquet archive";
     const values = {
       bouquet: imported.bouquet,
       archive: imported.archive,
@@ -1919,6 +1939,7 @@ async function importData(event) {
 
     assertImportSession();
 
+    importStage = "Refreshing MARVÉA";
     renderAll();
 
     if (
@@ -1953,7 +1974,19 @@ async function importData(event) {
     }
 
     if (sessionIsSame()) {
-      toast("Unable to restore backup. Check the file and password.");
+      const errorName = error?.name || "UnknownError";
+      const errorMessage = String(error?.message || error || "No error details").slice(0, 220);
+      const report = [
+        "MARVÉA IMPORT DIAGNOSTICS",
+        "Stage: " + importStage,
+        "Error: " + errorName,
+        "Details: " + errorMessage,
+        "Gallery photos in backup: " + diagnosticPhotos,
+        "Claimed flowers in backup: " + diagnosticFlowers,
+        "Your password is not shown or saved."
+      ].join("\\n");
+      toast("Import failed: " + importStage);
+      window.alert(report);
     }
 
   } finally {
