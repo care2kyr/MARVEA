@@ -792,7 +792,7 @@ function renderSecretBloomsShelf() {
   container.innerHTML = items.map((item, index) => {
     const legacyId = item.flowerType === "tulips" ? "peach-pink-mix" : item.flowerType === "lilies" ? "pink-lily-romance" : item.flowerType === "peonies" ? "lily-rose-hydrangea" : "pastel-garden-mix";
     const isCat = item.giftType === "cat";
-    const catIds = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips"];
+    const catIds = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips","orange-heart","orange-cake","orange-party"];
     const catId = catIds.includes(item.catId) ? item.catId : catIds[0];
     const bouquetId = normalizeSecretBouquetId(item.bouquetId || legacyId);
     const artwork = isCat ? `<img src="assets/cat-gifts/${catId}.webp" alt="A little cat gift" loading="lazy">` : createSecretBouquetArtwork(bouquetId);
@@ -816,7 +816,7 @@ function openSecretBloomGift(index) {
   const paper = paperOptions.includes(item.paper) ? item.paper : "classic";
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const isCat = item.giftType === "cat";
-  const catIds = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips"];
+  const catIds = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips","orange-heart","orange-cake","orange-party"];
   const catId = catIds.includes(item.catId) ? item.catId : catIds[0];
   const giftArtwork = isCat ? `<img class="secret-cat-gift-detail-art" src="assets/cat-gifts/${catId}.webp" alt="A little cat gift">` : createSecretBouquetArtwork(item.bouquetId);
   const overlay = document.createElement("div");

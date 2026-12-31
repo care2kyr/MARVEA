@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "marvea-secure-v33";
+const CACHE_NAME = "marvea-secure-v34";
 
 const FILES = [
   "./",
@@ -25,6 +25,9 @@ const FILES = [
   "./assets/cat-gifts/charcoal-bells.webp",
   "./assets/cat-gifts/cream-sunflower.webp",
   "./assets/cat-gifts/blackwhite-pink-tulips.webp",
+  "./assets/cat-gifts/orange-heart.webp",
+  "./assets/cat-gifts/orange-cake.webp",
+  "./assets/cat-gifts/orange-party.webp",
   "./manifest.json",
   "./icon.svg",
   "./marvea-apple-touch-icon.png",

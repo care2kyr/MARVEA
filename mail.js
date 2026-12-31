@@ -629,7 +629,7 @@
     try { shelf = JSON.parse(localStorage.getItem(shelfKey) || "[]"); } catch (_) { shelf = []; }
     if (Array.isArray(shelf) && shelf.some(item => item && item.letterID === opened.id)) return;
     const catId = String(opened.secretCatGift.catId || "cream-pink-lilies");
-    const valid = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips"];
+    const valid = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips","orange-heart","orange-cake","orange-party"];
     const safeCat = valid.includes(catId) ? catId : valid[0];
     const overlay = document.createElement("div");
     overlay.className = "mail-secret-gift-overlay";
@@ -885,7 +885,7 @@
     return $("mailSecretBouquetToggle")?.getAttribute("aria-pressed") === "true";
   }
 
-  const SECRET_CAT_IDS = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips"];
+  const SECRET_CAT_IDS = ["cream-pink-lilies","gray-daisies","orange-tulips","white-blue-hydrangea","calico-roses","silver-lavender","charcoal-bells","cream-sunflower","blackwhite-pink-tulips","orange-heart","orange-cake","orange-party"];
   let selectedSecretCat = SECRET_CAT_IDS[0];
   function catGiftEnabled() { return $("mailCatGiftToggle")?.getAttribute("aria-pressed") === "true"; }
   function setSelectedSecretCat(value) {

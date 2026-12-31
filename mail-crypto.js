@@ -287,7 +287,7 @@
     if (!letter || typeof letter !== "object" || Array.isArray(letter)) {
       throw new Error("Invalid letter content.");
     }
-    const allowed = ["subject", "body", "attachments", "paper", "secretBouquet"];
+    const allowed = ["subject", "body", "attachments", "paper", "secretBouquet", "secretCatGift"];
     if (Object.keys(letter).some(key => !allowed.includes(key))) {
       throw new Error("Letter contains unsupported fields.");
     }
@@ -348,12 +348,28 @@
         throw new Error("Unsupported secret bouquet format.");
       }
     }
+    let secretCatGift;
+    if (letter.secretCatGift !== undefined && letter.secretCatGift !== null) {
+      const gift = letter.secretCatGift;
+      const catOptions = [
+        "cream-pink-lilies", "gray-daisies", "orange-tulips",
+        "white-blue-hydrangea", "calico-roses", "silver-lavender",
+        "charcoal-bells", "cream-sunflower", "blackwhite-pink-tulips",
+        "orange-heart", "orange-cake", "orange-party"
+      ];
+      if (!gift || typeof gift !== "object" || Array.isArray(gift) ||
+          gift.version !== 1 || !catOptions.includes(gift.catId)) {
+        throw new Error("Invalid secret cat gift selection.");
+      }
+      secretCatGift = { version: 1, catId: gift.catId };
+    }
     return {
       subject: subject.trim() || "A letter for you",
       body,
       paper,
       attachments: letter.attachments || [],
-      ...(secretBouquet ? { secretBouquet } : {})
+      ...(secretBouquet ? { secretBouquet } : {}),
+      ...(secretCatGift ? { secretCatGift } : {})
     };
   }
 
