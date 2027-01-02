@@ -1419,9 +1419,18 @@ function shareJournalBook(bookId) {
 window.shareJournalBook = shareJournalBook;
 function openJournalShare(title, body) {
   const overlay=document.getElementById("shareKeepsakeOverlay"); const form=document.getElementById("shareKeepsakeForm");
-  if(!overlay || !form) { toast("Secure sharing panel is unavailable."); return; }
+  if(!overlay || !form) { toast("Secure journal sharing panel is unavailable."); return; }
   closeJournalReader();
-  pendingShareKeepsakeId = null; window.pendingJournalShare = {title,body}; form.reset(); overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false"); document.getElementById("shareKeepsakeUsername")?.focus();
+  pendingShareKeepsakeId = null; window.pendingJournalShare = {title,body}; form.reset();
+  const kicker = form.querySelector(".marvea-dialog-kicker");
+  const heading = form.querySelector("h2");
+  const description = form.querySelector("h2 + p");
+  if (kicker) kicker.textContent = "PRIVATE JOURNAL";
+  if (heading) heading.textContent = "Share a journal";
+  if (description) description.textContent = "Choose a MARVÉA username. Your journal is encrypted before it is shared.";
+  const submit = document.getElementById("shareKeepsakeSubmit");
+  if (submit) { submit.disabled = false; submit.textContent = "SHARE JOURNAL SECURELY"; }
+  overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false"); document.getElementById("shareKeepsakeUsername")?.focus();
 }
 
 function renderKeepsakes() {
@@ -1485,6 +1494,14 @@ function openShareKeepsake(id) {
   const overlay = document.getElementById("shareKeepsakeOverlay");
   const form = document.getElementById("shareKeepsakeForm");
   form?.reset();
+  const kicker = form?.querySelector(".marvea-dialog-kicker");
+  const heading = form?.querySelector("h2");
+  const description = form?.querySelector("h2 + p");
+  if (kicker) kicker.textContent = "PRIVATE KEEPSAKE";
+  if (heading) heading.textContent = "Share a keepsake";
+  if (description) description.textContent = "Choose a MARVÉA username. The keepsake is encrypted before it is shared.";
+  const submit = document.getElementById("shareKeepsakeSubmit");
+  if (submit) { submit.disabled = false; submit.textContent = "SHARE SECURELY"; }
   overlay?.classList.add("open");
   overlay?.setAttribute("aria-hidden", "false");
   document.getElementById("shareKeepsakeUsername")?.focus();
@@ -1505,25 +1522,29 @@ async function shareKeepsake(event) {
   const item = data.keepsakes.find(entry => entry.id === pendingShareKeepsakeId);
   const journalPayload = window.pendingJournalShare || null;
   const shareItem = item || journalPayload;
+  const isJournal = !!journalPayload;
   const username = String(document.getElementById("shareKeepsakeUsername")?.value || "").trim().toLowerCase();
-  if (!shareItem || !/^[a-z0-9_]{3,20}$/.test(username)) return;
+  if (!shareItem || !/^[a-z0-9_]{3,20}$/.test(username)) {
+    toast("Enter a valid MARVÉA username.");
+    return;
+  }
   const button = document.getElementById("shareKeepsakeSubmit");
   const setStage = label => { if (button) { button.disabled = true; button.textContent = label; } };
   const withTimeout = (promise, label, ms = 30000) => Promise.race([
     promise,
     new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out. Check your connection and try again.`)), ms))
   ]);
-  setStage("LOOKING UP…");
   const uid = window.marveaAuth?.currentUser?.uid;
   try {
+    setStage("CHECKING ACCOUNT…");
     if (!uid || !window.marveaDB || !window.MARVEA_MAIL_CRYPTO || !window.MARVEA_MAIL_KEYS || !window.MARVEA_MAIL_TRUST) {
-      throw new Error("Secure sharing is unavailable. Please refresh MARVÉA and sign in again.");
+      throw new Error("Secure sharing is unavailable. Refresh MARVÉA and sign in again.");
     }
-    if (!window.isSecureContext || !window.crypto?.subtle) throw new Error("Secure encryption is unavailable in this browser context. Open MARVÉA through its HTTPS address.");
+    if (!window.isSecureContext || !window.crypto?.subtle) throw new Error("Secure encryption is unavailable. Open MARVÉA using its HTTPS address.");
     const recipient = await withTimeout(window.MARVEA_MAIL_KEYS.lookupByUsername(username), "Recipient lookup");
     if (window.marveaAuth?.currentUser?.uid !== uid) throw new Error("Account changed. Sharing cancelled.");
-    setStage("VERIFYING…");
-    const trust = await withTimeout(window.MARVEA_MAIL_TRUST.inspect(recipient), "Identity verification");
+    setStage("VERIFYING RECIPIENT…");
+    const trust = await withTimeout(window.MARVEA_MAIL_TRUST.inspect(recipient), "Recipient verification");
     if (trust.status === "key-changed") throw new Error("Recipient identity key changed. Sharing is blocked.");
     if (trust.status === "first-use") {
       const approve = await window.marveaConfirm({
@@ -1536,14 +1557,14 @@ async function shareKeepsake(event) {
     }
     const shareBody = shareItem.text || shareItem.body || "";
     if (!shareBody.trim()) throw new Error("There is no journal text to share.");
-    if (shareBody.length > 10000) throw new Error("This book is over the 10,000-character secure sharing limit. Share individual entries instead.");
+    if (shareBody.length > 10000) throw new Error("This journal is over the 10,000-character secure sharing limit. Share individual entries instead.");
     setStage("ENCRYPTING…");
     const packet = await withTimeout(window.MARVEA_MAIL_CRYPTO.encryptForRecipient(
       { subject: shareItem.title, body: shareBody }, recipient.publicBundle
-    ), "Encryption");
+    ), "Journal encryption");
     if (window.marveaAuth?.currentUser?.uid !== uid) throw new Error("Account changed. Sharing cancelled.");
     setStage("SENDING…");
-    const destinationCollection = journalPayload ? "sharedJournals" : "sharedKeepsakes";
+    const destinationCollection = isJournal ? "sharedJournals" : "sharedKeepsakes";
     await window.marveaDB.collection(destinationCollection).add({
       format: 1,
       senderUID: uid,
@@ -1556,12 +1577,12 @@ async function shareKeepsake(event) {
     if (window.marveaAuth?.currentUser?.uid !== uid) throw new Error("Account changed after sharing.");
     window.pendingJournalShare = null;
     closeShareKeepsake();
-    toast(`${journalPayload ? "Journal shared" : "Keepsake shared"} securely with @${recipient.username}.`);
+    toast(`${isJournal ? "Journal" : "Keepsake"} shared securely with @${recipient.username}.`);
   } catch (error) {
-    console.error("Keepsake share failed:", error);
-    toast(error.message || "Unable to share keepsake.");
+    console.error(`${isJournal ? "Journal" : "Keepsake"} share failed:`, error);
+    toast(error.message || `Unable to share ${isJournal ? "journal" : "keepsake"}.`);
   } finally {
-    if (button) { button.disabled = false; button.textContent = "SHARE SECURELY"; }
+    if (button) { button.disabled = false; button.textContent = isJournal ? "SHARE JOURNAL SECURELY" : "SHARE SECURELY"; }
   }
 }
 
